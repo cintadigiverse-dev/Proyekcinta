@@ -140,7 +140,12 @@
 
     <div class="game-kartu">
       <h3 class="section-title">🃏 Ingat Kartu</h3>
-      <p class="hint">Buka dua kartu. Kalau gambarnya sama, kartu tetap terbuka.</p>
+      <p class="hint">Buka dua kartu. Kalau gambarnya sama, kartu tetap terbuka. Pilih jumlah kartunya dulu.</p>
+      <div class="pilih-baris" id="pilihTingkat">
+        <button class="btn-mini aktif" data-pasangan="6" type="button">😊 Mudah · 6 pasang</button>
+        <button class="btn-mini" data-pasangan="8" type="button">🙂 Sedang · 8 pasang</button>
+        <button class="btn-mini" data-pasangan="12" type="button">😎 Sulit · 12 pasang</button>
+      </div>
       <div class="papan-kartu" id="papanKartu"></div>
       <div class="game-baris">
         <span class="game-info" id="infoKartu">Pasangan: 0 dari 6</span>
@@ -250,6 +255,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=25"></script>
+  <script src="script.js?v=26"></script>
 </body>
 </html>

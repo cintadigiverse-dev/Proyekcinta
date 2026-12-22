@@ -1282,7 +1282,14 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* ---------- Ingat Kartu ---------- */
-const IKON_KARTU = ["🐶", "🐱", "🐰", "🐼", "🦊", "🐸"];
+const IKON_KARTU = [
+  "🐶", "🐱", "🐰", "🐼", "🦊", "🐸",
+  "🐵", "🐷", "🦁", "🐢", "🐳", "🦄",
+  "🐝", "🐞", "🐧", "🦋", "🐙", "🐨"
+];
+/* Hadiah bintang mengikuti jumlah pasangan */
+const HADIAH_KARTU = { 6: 5, 8: 7, 12: 10 };
+let jumlahPasangan = 6;
 let kartuTerbuka = [];
 let jumlahCocok = 0;
 let kunciKartu = false;
@@ -1296,15 +1303,20 @@ function kocok(daftar) {
   return hasil;
 }
 
+function gambarInfoKartu() {
+  infoKartuEl.textContent = `Pasangan: ${jumlahCocok} dari ${jumlahPasangan}`;
+}
+
 function kartuBaru() {
   if (!papanKartuEl) return;
   papanKartuEl.innerHTML = "";
   kartuTerbuka = [];
   jumlahCocok = 0;
   kunciKartu = false;
-  infoKartuEl.textContent = `Pasangan: 0 dari ${IKON_KARTU.length}`;
+  gambarInfoKartu();
 
-  kocok([...IKON_KARTU, ...IKON_KARTU]).forEach((ikon) => {
+  const pilihan = kocok(IKON_KARTU).slice(0, jumlahPasangan);
+  kocok([...pilihan, ...pilihan]).forEach((ikon) => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "kartu";
@@ -1332,8 +1344,8 @@ function bukaKartu(kartu) {
     dua.classList.add("cocok");
     kartuTerbuka = [];
     jumlahCocok += 1;
-    infoKartuEl.textContent = `Pasangan: ${jumlahCocok} dari ${IKON_KARTU.length}`;
-    if (jumlahCocok === IKON_KARTU.length) selesaiKartu();
+    gambarInfoKartu();
+    if (jumlahCocok === jumlahPasangan) selesaiKartu();
     return;
   }
 
@@ -1351,9 +1363,22 @@ function bukaKartu(kartu) {
 }
 
 function selesaiKartu() {
-  const dapat = beriBintangGame(5);
+  const hadiah = HADIAH_KARTU[jumlahPasangan] || 5;
+  const dapat = beriBintangGame(hadiah);
   pesanHadiahGame("Semua kartu cocok!", dapat, "");
 }
+
+document.querySelectorAll("#pilihTingkat [data-pasangan]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    jumlahPasangan = Number(btn.dataset.pasangan) || 6;
+    document.querySelectorAll("#pilihTingkat [data-pasangan]").forEach((b) => {
+      b.classList.toggle("aktif", b === btn);
+    });
+    kartuBaru();
+    bunyiKlik();
+    pesan(`Kartu ${jumlahPasangan} pasang siap!`);
+  });
+});
 
 document.getElementById("btnUlangKartu").addEventListener("click", () => {
   kartuBaru();
@@ -1365,6 +1390,7 @@ function siapkanBermain() {
   cekMainBaru();
   if (bintangMainEl) bintangMainEl.textContent = state.bintang;
   if (papanKartuEl && !papanKartuEl.children.length) kartuBaru();
+  if (papanKartuEl) gambarInfoKartu();
 }
 
 /* ==========================================================

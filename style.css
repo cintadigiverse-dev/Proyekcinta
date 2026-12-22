@@ -480,6 +480,7 @@ button, input, select { font-family: inherit; }
 }
 .btn-arah:active { transform: translateY(3px); box-shadow: none; }
 .papan-kartu { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+#pilihTingkat { margin-top: 10px; }
 .kartu {
   aspect-ratio: 1 / 1;
   border: none;
@@ -608,6 +609,7 @@ button, input, select { font-family: inherit; }
   box-shadow: 0 3px 0 #ecd28f;
 }
 .btn-mini.hapus { background: #ffe1e6; color: #a3304a; box-shadow: 0 3px 0 #f0b3c0; }
+.btn-mini.aktif { background: var(--kuning); color: #5a3d00; box-shadow: 0 3px 0 var(--kuning-tua); }
 .btn-mini:active { transform: translateY(2px); box-shadow: none; }
 
 /* ---------- Grafik batang ---------- */
