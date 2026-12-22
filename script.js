@@ -250,7 +250,8 @@ function dataBaru() {
     riwayat: {},          // { "2026-12-22": 3 } jumlah misi selesai per hari
     makanan: { apel: 0, ikan: 0, kue: 0 }, // tas makanan
     aksesori: buatPetaAksesori(false), // sudah dimiliki
-    dipakai: buatPetaAksesori(false)   // sedang dipakai
+    dipakai: buatPetaAksesori(false),  // sedang dipakai
+    main: { hari: hariIni(), bintang: 0 } // bintang dari game hari ini
   };
 }
 
@@ -266,6 +267,7 @@ function muatState() {
     gabung.makanan = { ...dasar.makanan, ...(data.makanan || {}) };
     gabung.aksesori = { ...dasar.aksesori, ...(data.aksesori || {}) };
     gabung.dipakai = { ...dasar.dipakai, ...(data.dipakai || {}) };
+    gabung.main = { ...dasar.main, ...(data.main || {}) };
     if (!Array.isArray(gabung.misi)) gabung.misi = dasar.misi;
     if (!gabung.selesai || typeof gabung.selesai !== "object") gabung.selesai = {};
     if (!gabung.riwayat || typeof gabung.riwayat !== "object") gabung.riwayat = {};
@@ -411,6 +413,8 @@ function pindahLayar(nama) {
   if (nama === "misi") gambarMisi();
   if (nama === "toko") gambarToko();
   if (nama === "orangtua") gambarAreaOrtu();
+  if (nama === "bermain") siapkanBermain();
+  if (nama !== "bermain") hentikanTangkap();
 
   window.scrollTo({ top: 0, behavior: "auto" });
 }
@@ -1084,6 +1088,284 @@ document.getElementById("btnResetSemua").addEventListener("click", () => {
   gambarAreaOrtu();
   pesan("Semua progres sudah dimulai ulang.");
 });
+
+/* ==========================================================
+   Arena Bermain
+   Tangkap Bintang dan Ingat Kartu
+   ========================================================== */
+const BATAS_BINTANG_GAME = 20;
+const papanTangkap = document.getElementById("papanTangkap");
+const keranjangEl = document.getElementById("keranjang");
+const skorTangkapEl = document.getElementById("skorTangkap");
+const waktuTangkapEl = document.getElementById("waktuTangkap");
+const btnMulaiTangkap = document.getElementById("btnMulaiTangkap");
+const bintangMainEl = document.getElementById("bintangMain");
+const papanKartuEl = document.getElementById("papanKartu");
+const infoKartuEl = document.getElementById("infoKartu");
+
+const LAMA_TANGKAP = 30;
+let posisiKeranjang = 50;
+let bintangJatuh = [];
+let mainTangkapAktif = false;
+let skorTangkap = 0;
+let sisaWaktu = LAMA_TANGKAP;
+let timerWaktu = null;
+let pembuatBintang = null;
+let animasiTangkap = null;
+let waktuTerakhir = 0;
+
+function cekMainBaru() {
+  const hari = hariIni();
+  if (!state.main || state.main.hari !== hari) {
+    state.main = { hari, bintang: 0 };
+    simpanState();
+  }
+}
+
+/* Bintang dari game dibatasi per hari supaya toko tetap seimbang */
+function beriBintangGame(jumlah) {
+  cekMainBaru();
+  const sisa = Math.max(0, BATAS_BINTANG_GAME - state.main.bintang);
+  const dapat = Math.max(0, Math.min(jumlah, sisa));
+  if (dapat > 0) {
+    state.bintang += dapat;
+    state.main.bintang += dapat;
+    simpanState();
+  }
+  if (bintangMainEl) bintangMainEl.textContent = state.bintang;
+  return dapat;
+}
+
+function pesanHadiahGame(namaGame, dapat, kalahTeks) {
+  if (dapat > 0) {
+    terbangkanKonfeti();
+    bunyiCeria();
+    pesan(`${namaGame} Hebat! Kamu dapat ${dapat} bintang.`);
+  } else if (kalahTeks) {
+    pesan(kalahTeks);
+  } else {
+    pesan(`Batas ${BATAS_BINTANG_GAME} bintang game hari ini sudah penuh. Main lagi besok, ya!`);
+  }
+}
+
+/* ---------- Tangkap Bintang ---------- */
+function aturKeranjang(persen) {
+  posisiKeranjang = Math.max(6, Math.min(94, persen));
+  keranjangEl.style.left = posisiKeranjang + "%";
+}
+
+function buatBintangJatuh() {
+  if (!mainTangkapAktif) return;
+  const el = document.createElement("span");
+  el.className = "bintang-jatuh";
+  el.textContent = ["⭐", "🌟", "✨"][Math.floor(Math.random() * 3)];
+  const x = 8 + Math.random() * 84;
+  el.style.left = x + "%";
+  papanTangkap.appendChild(el);
+  bintangJatuh.push({ el, x, y: -24, v: 75 + Math.random() * 75 });
+}
+
+function langkahTangkap(waktu) {
+  if (!mainTangkapAktif) return;
+  const delta = Math.min(0.05, (waktu - waktuTerakhir) / 1000) || 0.016;
+  waktuTerakhir = waktu;
+  const tinggi = papanTangkap.clientHeight || 300;
+  const dasar = tinggi - 40;
+
+  bintangJatuh.forEach((b) => {
+    b.y += b.v * delta;
+    b.el.style.top = b.y + "px";
+  });
+
+  bintangJatuh = bintangJatuh.filter((b) => {
+    const dekat = Math.abs(b.x - posisiKeranjang) < 11;
+    if (dekat && b.y > dasar - 20) {
+      skorTangkap += 1;
+      skorTangkapEl.textContent = "Skor: " + skorTangkap;
+      b.el.classList.add("tertangkap");
+      const el = b.el;
+      setTimeout(() => el.remove(), 320);
+      bunyiKlik();
+      return false;
+    }
+    if (b.y > tinggi + 30) {
+      b.el.remove();
+      return false;
+    }
+    return true;
+  });
+
+  animasiTangkap = requestAnimationFrame(langkahTangkap);
+}
+
+function mulaiTangkap() {
+  hentikanTangkap();
+  cekMainBaru();
+  mainTangkapAktif = true;
+  skorTangkap = 0;
+  sisaWaktu = LAMA_TANGKAP;
+  skorTangkapEl.textContent = "Skor: 0";
+  waktuTangkapEl.textContent = "Waktu: " + sisaWaktu;
+  btnMulaiTangkap.textContent = "⏸ Stop";
+  aturKeranjang(50);
+  bunyiKlik();
+
+  pembuatBintang = setInterval(buatBintangJatuh, 620);
+  timerWaktu = setInterval(() => {
+    sisaWaktu -= 1;
+    waktuTangkapEl.textContent = "Waktu: " + Math.max(0, sisaWaktu);
+    if (sisaWaktu <= 0) selesaiTangkap();
+  }, 1000);
+  waktuTerakhir = performance.now();
+  animasiTangkap = requestAnimationFrame(langkahTangkap);
+}
+
+function bersihkanPapanTangkap() {
+  mainTangkapAktif = false;
+  clearInterval(timerWaktu);
+  clearInterval(pembuatBintang);
+  cancelAnimationFrame(animasiTangkap);
+  timerWaktu = null;
+  pembuatBintang = null;
+  animasiTangkap = null;
+  bintangJatuh.forEach((b) => b.el.remove());
+  bintangJatuh = [];
+}
+
+/* Berhenti tanpa hadiah (misalnya pindah layar) */
+function hentikanTangkap() {
+  if (!mainTangkapAktif && !pembuatBintang && !timerWaktu) return;
+  bersihkanPapanTangkap();
+  btnMulaiTangkap.textContent = "▶️ Mulai";
+  waktuTangkapEl.textContent = "Waktu: " + LAMA_TANGKAP;
+}
+
+function selesaiTangkap() {
+  bersihkanPapanTangkap();
+  btnMulaiTangkap.textContent = "▶️ Main Lagi";
+  waktuTangkapEl.textContent = "Waktu: 0";
+  const hadiah = Math.min(10, Math.floor(skorTangkap / 2));
+  const dapat = beriBintangGame(hadiah);
+  if (hadiah > 0) pesanHadiahGame(`Kamu menangkap ${skorTangkap} bintang.`, dapat, "");
+  else pesan("Belum ada bintang tertangkap. Coba lagi, ya!");
+}
+
+btnMulaiTangkap.addEventListener("click", () => {
+  if (mainTangkapAktif) {
+    bersihkanPapanTangkap();
+    btnMulaiTangkap.textContent = "▶️ Mulai";
+    pesan("Permainan dihentikan.");
+  } else {
+    mulaiTangkap();
+  }
+});
+
+document.getElementById("btnKiri").addEventListener("click", () => {
+  aturKeranjang(posisiKeranjang - 12);
+  bunyiKlik();
+});
+document.getElementById("btnKanan").addEventListener("click", () => {
+  aturKeranjang(posisiKeranjang + 12);
+  bunyiKlik();
+});
+
+papanTangkap.addEventListener("click", (e) => {
+  const kotak = papanTangkap.getBoundingClientRect();
+  if (!kotak.width) return;
+  aturKeranjang(((e.clientX - kotak.left) / kotak.width) * 100);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (!document.getElementById("bermain").classList.contains("active")) return;
+  if (e.key === "ArrowLeft") aturKeranjang(posisiKeranjang - 8);
+  if (e.key === "ArrowRight") aturKeranjang(posisiKeranjang + 8);
+});
+
+/* ---------- Ingat Kartu ---------- */
+const IKON_KARTU = ["🐶", "🐱", "🐰", "🐼", "🦊", "🐸"];
+let kartuTerbuka = [];
+let jumlahCocok = 0;
+let kunciKartu = false;
+
+function kocok(daftar) {
+  const hasil = daftar.slice();
+  for (let i = hasil.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [hasil[i], hasil[j]] = [hasil[j], hasil[i]];
+  }
+  return hasil;
+}
+
+function kartuBaru() {
+  if (!papanKartuEl) return;
+  papanKartuEl.innerHTML = "";
+  kartuTerbuka = [];
+  jumlahCocok = 0;
+  kunciKartu = false;
+  infoKartuEl.textContent = `Pasangan: 0 dari ${IKON_KARTU.length}`;
+
+  kocok([...IKON_KARTU, ...IKON_KARTU]).forEach((ikon) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "kartu";
+    b.textContent = "❓";
+    b.dataset.ikon = ikon;
+    b.setAttribute("aria-label", "Kartu tertutup");
+    b.addEventListener("click", () => bukaKartu(b));
+    papanKartuEl.appendChild(b);
+  });
+}
+
+function bukaKartu(kartu) {
+  if (kunciKartu || kartu.classList.contains("buka") || kartu.classList.contains("cocok")) return;
+  kartu.classList.add("buka");
+  kartu.textContent = kartu.dataset.ikon;
+  kartu.setAttribute("aria-label", "Kartu terbuka");
+  bunyiKlik();
+  kartuTerbuka.push(kartu);
+
+  if (kartuTerbuka.length < 2) return;
+  const [satu, dua] = kartuTerbuka;
+
+  if (satu.dataset.ikon === dua.dataset.ikon) {
+    satu.classList.add("cocok");
+    dua.classList.add("cocok");
+    kartuTerbuka = [];
+    jumlahCocok += 1;
+    infoKartuEl.textContent = `Pasangan: ${jumlahCocok} dari ${IKON_KARTU.length}`;
+    if (jumlahCocok === IKON_KARTU.length) selesaiKartu();
+    return;
+  }
+
+  kunciKartu = true;
+  setTimeout(() => {
+    satu.classList.remove("buka");
+    dua.classList.remove("buka");
+    satu.textContent = "❓";
+    dua.textContent = "❓";
+    satu.setAttribute("aria-label", "Kartu tertutup");
+    dua.setAttribute("aria-label", "Kartu tertutup");
+    kartuTerbuka = [];
+    kunciKartu = false;
+  }, 850);
+}
+
+function selesaiKartu() {
+  const dapat = beriBintangGame(5);
+  pesanHadiahGame("Semua kartu cocok!", dapat, "");
+}
+
+document.getElementById("btnUlangKartu").addEventListener("click", () => {
+  kartuBaru();
+  bunyiKlik();
+  pesan("Kartu baru siap!");
+});
+
+function siapkanBermain() {
+  cekMainBaru();
+  if (bintangMainEl) bintangMainEl.textContent = state.bintang;
+  if (papanKartuEl && !papanKartuEl.children.length) kartuBaru();
+}
 
 /* ==========================================================
    Navigasi dan mulai

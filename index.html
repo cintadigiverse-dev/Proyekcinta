@@ -112,6 +112,43 @@
     <button class="btn-besar-lebar" data-go="dashboard" type="button">🏠 Kembali ke Beranda</button>
   </section>
 
+  <!-- ================= ARENA BERMAIN ================= -->
+  <section id="bermain" class="screen" aria-label="Arena bermain game">
+    <header class="topbar">
+      <h2 class="topbar-title">Arena Bermain</h2>
+      <div class="badge-bintang">⭐ <span id="bintangMain">0</span></div>
+    </header>
+
+    <p class="hint">Main game dan kumpulkan bintang. Maksimal 20 bintang per hari dari game.</p>
+
+    <div class="game-kartu">
+      <h3 class="section-title">⭐ Tangkap Bintang</h3>
+      <p class="hint">Geser keranjang ke kiri dan kanan. Tangkap bintang yang jatuh. 30 detik saja!</p>
+      <div class="game-papan" id="papanTangkap" role="application" aria-label="Papan tangkap bintang">
+        <div class="keranjang" id="keranjang" aria-hidden="true">🧺</div>
+      </div>
+      <div class="game-baris">
+        <span class="game-info" id="skorTangkap">Skor: 0</span>
+        <span class="game-info" id="waktuTangkap">Waktu: 30</span>
+        <button class="btn-main" id="btnMulaiTangkap" type="button">▶️ Mulai</button>
+      </div>
+      <div class="game-arah">
+        <button class="btn-arah" id="btnKiri" type="button" aria-label="Geser keranjang ke kiri">◀️ Kiri</button>
+        <button class="btn-arah" id="btnKanan" type="button" aria-label="Geser keranjang ke kanan">Kanan ▶️</button>
+      </div>
+    </div>
+
+    <div class="game-kartu">
+      <h3 class="section-title">🃏 Ingat Kartu</h3>
+      <p class="hint">Buka dua kartu. Kalau gambarnya sama, kartu tetap terbuka.</p>
+      <div class="papan-kartu" id="papanKartu"></div>
+      <div class="game-baris">
+        <span class="game-info" id="infoKartu">Pasangan: 0 dari 6</span>
+        <button class="btn-lembut" id="btnUlangKartu" type="button">🔄 Kartu Baru</button>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= AREA ORANG TUA ================= -->
   <section id="orangtua" class="screen" aria-label="Area orang tua">
     <header class="topbar">
@@ -188,6 +225,7 @@
   <nav class="nav-bawah" aria-label="Menu utama">
     <button class="nav-btn active" data-go="dashboard" type="button"><span>🏠</span>Beranda</button>
     <button class="nav-btn" data-go="misi" type="button"><span>✅</span>Misi</button>
+    <button class="nav-btn" data-go="bermain" type="button"><span>🎮</span>Main</button>
     <button class="nav-btn" data-go="toko" type="button"><span>🛍️</span>Toko</button>
   </nav>
 
@@ -212,6 +250,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=24"></script>
+  <script src="script.js?v=25"></script>
 </body>
 </html>
