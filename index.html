@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar Bahasa Indonesia - PAUD</title>
+  <meta name="description" content="Media pembelajaran Bahasa Indonesia untuk anak PAUD: mengenal huruf, suku kata, dan kuis bersuara." />
+  <link rel="stylesheet" href="style.css?v=10" />
+</head>
+<body>
+
+  <div class="clouds" aria-hidden="true">
+    <span>☁️</span><span>☁️</span><span>☁️</span>
+  </div>
+
+  <!-- ============ HALAMAN UTAMA ============ -->
+  <main id="home" class="screen active" aria-label="Halaman utama">
+    <div class="home-wrap">
+      <div class="mascot">
+        <img class="mascot-photo" id="mascotPhoto" src="maskot-kucing.png?v=7" alt="Gambar kucing, maskot aplikasi" />
+        <span class="mascot-fallback" id="mascotFallback" aria-hidden="true" hidden>🐱</span>
+      </div>
+      <h1 class="home-title">Ayo Belajar<br /><span>Bahasa Indonesia</span></h1>
+      <p class="home-sub">Untuk anak PAUD. Ketuk gambarnya, ya!</p>
+
+      <div class="menu">
+        <button class="menu-card card-huruf" data-go="huruf">
+          <span class="menu-icon" aria-hidden="true">🔤</span>
+          <span class="menu-label">Huruf</span>
+          <span class="menu-desc">A sampai Z</span>
+        </button>
+
+        <button class="menu-card card-suku" data-go="suku">
+          <span class="menu-icon" aria-hidden="true">🧩</span>
+          <span class="menu-label">Suku Kata</span>
+          <span class="menu-desc">ba - bi - bu</span>
+        </button>
+
+        <button class="menu-card card-kuis" data-go="kuis">
+          <span class="menu-icon" aria-hidden="true">⭐</span>
+          <span class="menu-label">Kuis</span>
+          <span class="menu-desc">Dengar dan pilih</span>
+        </button>
+
+        <button class="menu-card card-cerita" data-go="cerita">
+          <span class="menu-icon" aria-hidden="true">📖</span>
+          <span class="menu-label">Cerita</span>
+          <span class="menu-desc">Dongeng Indonesia</span>
+        </button>
+      </div>
+
+      <button class="sound-toggle" id="soundToggle" aria-pressed="true" title="Hidupkan atau matikan suara">
+        🔊 Suara: Nyala
+      </button>
+      <p class="rekor" id="rekor" hidden></p>
+    </div>
+  </main>
+
+  <!-- ============ HALAMAN HURUF ============ -->
+  <section id="huruf" class="screen" aria-label="Belajar huruf">
+    <header class="topbar">
+      <button class="btn-back" data-go="home" aria-label="Kembali ke halaman utama">🏠</button>
+      <h2 class="topbar-title">Kenali Huruf</h2>
+      <div class="progress-badge" id="letterProgress" title="Jumlah huruf yang sudah dibuka">0 / 26</div>
+    </header>
+
+    <p class="hint">Ketuk huruf untuk mendengar bunyinya.</p>
+
+    <div class="letter-grid" id="letterGrid"></div>
+
+    <div class="letter-card" id="letterCard" hidden>
+      <div class="letter-big" id="letterBig">A</div>
+      <div class="letter-emoji" id="letterEmoji" aria-hidden="true">🍎</div>
+      <div class="letter-word" id="letterWord">Apel</div>
+      <button class="btn-speak" id="btnSpeakLetter">🔊 Dengarkan</button>
+    </div>
+  </section>
+
+  <!-- ============ HALAMAN SUKU KATA ============ -->
+  <section id="suku" class="screen" aria-label="Belajar suku kata">
+    <header class="topbar">
+      <button class="btn-back" data-go="home" aria-label="Kembali ke halaman utama">🏠</button>
+      <h2 class="topbar-title">Suku Kata</h2>
+      <div class="topbar-spacer"></div>
+    </header>
+
+    <p class="hint">Ketuk suku kata. Lalu tirukan, ya!</p>
+
+    <div class="syllable-table" id="syllableTable"></div>
+
+    <h3 class="section-title">Baca Kata</h3>
+    <div class="word-grid" id="wordGrid"></div>
+  </section>
+
+  <!-- ============ HALAMAN KUIS ============ -->
+  <section id="kuis" class="screen" aria-label="Kuis">
+    <header class="topbar">
+      <button class="btn-back" data-go="home" aria-label="Kembali ke halaman utama">🏠</button>
+      <h2 class="topbar-title">Kuis</h2>
+      <div class="score" id="score">⭐ 0</div>
+    </header>
+
+    <div class="progress" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <p class="progress-text" id="progressText">Soal 1 dari 6</p>
+
+    <div class="quiz-wrap">
+      <p class="hint" id="quizInstruction">Dengarkan kata, lalu pilih gambarnya.</p>
+
+      <button class="btn-speak btn-big" id="btnReplay">🔊 Dengar Lagi</button>
+
+      <div class="quiz-options" id="quizOptions"></div>
+
+      <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+    </div>
+
+    <div class="quiz-result" id="quizResult" hidden>
+      <div class="result-emoji" aria-hidden="true">🎉</div>
+      <div class="result-stars" id="resultStars" aria-hidden="true">⭐⭐⭐⭐⭐</div>
+      <h3>Hebat sekali!</h3>
+      <p id="resultText">Kamu menjawab semua dengan benar.</p>
+      <button class="btn-main" id="btnAgain">Main Lagi</button>
+    </div>
+  </section>
+
+  <!-- ============ HALAMAN BUKU CERITA ============ -->
+  <section id="cerita" class="screen" aria-label="Buku cerita dongeng Indonesia">
+    <header class="topbar">
+      <button class="btn-back" data-go="home" aria-label="Kembali ke halaman utama">🏠</button>
+      <h2 class="topbar-title">Buku Cerita</h2>
+      <div class="progress-badge" id="storyCount" title="Jumlah cerita yang sudah dibaca">0 / 10</div>
+    </header>
+
+    <p class="hint" id="storyHint">Pilih cerita dongeng yang mau dibaca.</p>
+
+    <div class="story-list" id="storyList"></div>
+
+    <div class="story-reader" id="storyReader" hidden>
+      <p class="story-name" id="storyName">Kancil dan Buaya</p>
+      <div class="story-emoji" id="storyEmoji" aria-hidden="true">🦌</div>
+      <p class="story-text" id="storyText"></p>
+      <div class="story-actions">
+        <button class="btn-speak" id="btnStorySpeak">🔊 Dengar</button>
+        <button class="btn-main" id="btnStoryNext">Lanjut ▶</button>
+      </div>
+      <p class="story-page" id="storyPage">Halaman 1 dari 5</p>
+      <button class="story-close" id="btnStoryClose">← Pilih cerita lain</button>
+    </div>
+  </section>
+
+  <script src="script.js?v=10"></script>
+</body>
+</html>
