@@ -193,9 +193,9 @@ button, input, select { font-family: inherit; }
 }
 
 .pet-aksesori { position: absolute; z-index: 2; pointer-events: none; line-height: 1; }
-.acc-topi { top: 14px; left: 50%; transform: translateX(-50%); font-size: 3rem; }
-.acc-kacamata { top: 78px; left: 50%; transform: translateX(-50%); font-size: 2.5rem; }
-.acc-pita { top: 26px; right: 28px; font-size: 2.2rem; }
+.acc-kepala { top: 12px; left: 50%; transform: translateX(-50%); font-size: 3.4rem; }
+.acc-mata { top: 86px; left: 50%; transform: translateX(-50%); font-size: 2.5rem; }
+.acc-leher { bottom: 34px; left: 50%; transform: translateX(-50%); font-size: 2.3rem; }
 
 .hati-terbang {
   position: absolute;
@@ -616,9 +616,9 @@ button, input, select { font-family: inherit; }
   .avatar-bulat { width: 54px; height: 54px; font-size: 1.7rem; }
   .pet-stage { width: 160px; height: 160px; }
   .pet-emoji { font-size: 5.4rem; }
-  .acc-topi { font-size: 2.6rem; top: 10px; }
-  .acc-kacamata { top: 64px; font-size: 2.1rem; }
-  .acc-pita { font-size: 1.9rem; right: 20px; }
+  .acc-kepala { font-size: 2.9rem; top: 8px; }
+  .acc-mata { top: 72px; font-size: 2.1rem; }
+  .acc-leher { bottom: 26px; font-size: 2rem; }
   .toko-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .nav-btn { min-width: 72px; padding: 8px 8px; }
 }

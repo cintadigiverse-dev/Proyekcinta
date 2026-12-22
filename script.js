@@ -42,11 +42,18 @@ const MAKANAN = [
   { id: "kue", nama: "Kue", emoji: "🧁", harga: 40, energi: 25 }
 ];
 
+/* Aksesori: slot = bagian tubuh hewan (kepala, mata, leher) */
 const AKSESORI = [
-  { id: "topi", nama: "Topi", emoji: "🎩", harga: 50 },
-  { id: "kacamata", nama: "Kacamata", emoji: "🕶️", harga: 60 },
-  { id: "pita", nama: "Pita", emoji: "🎀", harga: 40 }
+  { id: "topi", nama: "Topi Pesulap", emoji: "🎩", harga: 50, slot: "kepala" },
+  { id: "topi-olahraga", nama: "Topi Olahraga", emoji: "🧢", harga: 40, slot: "kepala" },
+  { id: "mahkota", nama: "Mahkota Emas", emoji: "👑", harga: 80, slot: "kepala" },
+  { id: "kacamata", nama: "Kacamata Keren", emoji: "🕶️", harga: 60, slot: "mata" },
+  { id: "pita", nama: "Pita Manis", emoji: "🎀", harga: 40, slot: "leher" },
+  { id: "syal", nama: "Syal Hangat", emoji: "🧣", harga: 55, slot: "leher" },
+  { id: "kalung", nama: "Kalung Mutiara", emoji: "📿", harga: 65, slot: "leher" }
 ];
+
+const SLOT_AKSESORI = ["kepala", "mata", "leher"];
 
 /* ---------- Bantuan ---------- */
 function tanggalKunci(d = new Date()) {
@@ -61,6 +68,14 @@ function hariIni() {
 }
 
 /* ---------- Struktur data (siap dipindah ke database saat ada login) ---------- */
+function buatPetaAksesori(nilai) {
+  const peta = {};
+  AKSESORI.forEach((a) => {
+    peta[a.id] = nilai;
+  });
+  return peta;
+}
+
 function dataBaru() {
   return {
     versi: 1,
@@ -74,8 +89,8 @@ function dataBaru() {
     selesai: {},          // { "2026-12-22": ["m1", "m2"] }
     riwayat: {},          // { "2026-12-22": 3 } jumlah misi selesai per hari
     makanan: { apel: 0, ikan: 0, kue: 0 }, // tas makanan
-    aksesori: { topi: false, kacamata: false, pita: false }, // sudah dimiliki
-    dipakai: { topi: false, kacamata: false, pita: false }   // sedang dipakai
+    aksesori: buatPetaAksesori(false), // sudah dimiliki
+    dipakai: buatPetaAksesori(false)   // sedang dipakai
   };
 }
 
@@ -249,9 +264,10 @@ const levelInfo = document.getElementById("levelInfo");
 const petStage = document.getElementById("petStage");
 const petEmoji = document.getElementById("petEmoji");
 const petNama = document.getElementById("petNama");
-const accTopi = document.getElementById("accTopi");
-const accKacamata = document.getElementById("accKacamata");
-const accPita = document.getElementById("accPita");
+const accKepala = document.getElementById("accKepala");
+const accMata = document.getElementById("accMata");
+const accLeher = document.getElementById("accLeher");
+const wadahSlot = { kepala: accKepala, mata: accMata, leher: accLeher };
 const energiFill = document.getElementById("energiFill");
 const energiAngka = document.getElementById("energiAngka");
 const ringkasHari = document.getElementById("ringkasHari");
@@ -285,9 +301,13 @@ function gambarBeranda() {
   petEmoji.textContent = hewan.emoji;
   petNama.textContent = hewan.nama;
 
-  accTopi.hidden = !state.dipakai.topi;
-  accKacamata.hidden = !state.dipakai.kacamata;
-  accPita.hidden = !state.dipakai.pita;
+  SLOT_AKSESORI.forEach((slot) => {
+    const el = wadahSlot[slot];
+    if (!el) return;
+    const item = AKSESORI.find((a) => a.slot === slot && state.dipakai[a.id]);
+    el.hidden = !item;
+    el.textContent = item ? item.emoji : "";
+  });
 
   const energi = Math.max(0, Math.min(ENERGI_MAKS, state.energi));
   energiFill.style.width = energi + "%";
@@ -543,6 +563,10 @@ function beliAksesori(item) {
   }
   state.bintang -= item.harga;
   state.aksesori[item.id] = true;
+  /* Satu slot hanya boleh memakai satu aksesori */
+  AKSESORI.forEach((a) => {
+    if (a.slot === item.slot) state.dipakai[a.id] = false;
+  });
   state.dipakai[item.id] = true;
   simpanState();
   bunyiBelanja();
@@ -551,7 +575,14 @@ function beliAksesori(item) {
 }
 
 function pakaiAksesori(item) {
-  state.dipakai[item.id] = !state.dipakai[item.id];
+  const akanDipakai = !state.dipakai[item.id];
+  /* Lepas aksesori lain di slot yang sama */
+  if (akanDipakai) {
+    AKSESORI.forEach((a) => {
+      if (a.slot === item.slot) state.dipakai[a.id] = false;
+    });
+  }
+  state.dipakai[item.id] = akanDipakai;
   simpanState();
   bunyiKlik();
   gambarToko();

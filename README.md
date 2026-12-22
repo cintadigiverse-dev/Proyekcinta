@@ -13,7 +13,7 @@ Situs yang sudah jadi: **https://proyekcinta-paud-5xdih4.freebuff.site**
 | --- | --- |
 | 🏠 Beranda | Avatar, nama panggilan, jumlah bintang, level, dan hewan peliharaan virtual. Hewan melompat dan mengeluarkan hati saat diketuk. Ada bar kebahagiaan yang naik setiap kali misi selesai atau hewan diberi makan. |
 | ✅ Misi Harian | 9 misi bawaan dibagi 3 waktu: Pagi, Siang & Sore, Malam. Selesai satu misi = +10 bintang, konfeti, dan bunyi ceria. Ada tombol reset misi harian, dan misi otomatis kosong saat hari berganti. |
-| 🛍️ Toko Hadiah | Makanan (apel, ikan, kue) untuk menaikkan kebahagiaan hewan, dan aksesori (topi, kacamata, pita) yang langsung terpasang di hewan. |
+| 🛍️ Toko Hadiah | Makanan (apel, ikan, kue) untuk menaikkan kebahagiaan hewan, dan 7 aksesori (topi pesulap, topi olahraga, mahkota, kacamata, pita, syal, kalung) yang langsung terpasang di hewan. Satu bagian tubuh hanya memakai satu aksesori. |
 | 👨‍👩‍👧 Area Orang Tua | Dikunci soal matematika sederhana. Orang tua bisa mengubah nama anak, memilih avatar dan hewan, menambah/mengedit/menghapus misi, dan melihat grafik batang 7 hari terakhir. |
 
 ![Misi](screenshot/misi.png)
