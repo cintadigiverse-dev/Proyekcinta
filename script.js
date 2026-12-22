@@ -61,6 +61,22 @@ const KUIS_BANK = KATA.concat([
   { kata: "kucing", suku: ["ku", "cing"], emoji: "🐱" }
 ]);
 
+/* ---------- Bank kata tambahan untuk kuis sulit ---------- */
+const KUIS_SULIT_BANK = KUIS_BANK.concat([
+  { kata: "kelinci", suku: ["ke", "lin", "ci"], emoji: "🐰" },
+  { kata: "bebek", suku: ["be", "bek"], emoji: "🦆" },
+  { kata: "jerapah", suku: ["je", "ra", "pah"], emoji: "🦒" },
+  { kata: "semut", suku: ["se", "mut"], emoji: "🐜" },
+  { kata: "kupu-kupu", suku: ["ku", "pu", "ku", "pu"], emoji: "🦋" },
+  { kata: "sepatu", suku: ["se", "pa", "tu"], emoji: "👟" },
+  { kata: "payung", suku: ["pa", "yung"], emoji: "☂️" },
+  { kata: "bintang", suku: ["bin", "tang"], emoji: "⭐" },
+  { kata: "sepeda", suku: ["se", "pe", "da"], emoji: "🚲" },
+  { kata: "harimau", suku: ["ha", "ri", "mau"], emoji: "🐯" },
+  { kata: "bendera", suku: ["ben", "de", "ra"], emoji: "🚩" },
+  { kata: "pelangi", suku: ["pe", "la", "ngi"], emoji: "🌈" }
+]);
+
 /* ==========================================================
    Penyimpanan sederhana (suara, huruf yang sudah dibuka, rekor)
    ========================================================== */
@@ -278,6 +294,8 @@ const quizInstruction = document.getElementById("quizInstruction");
 const progressFill = document.getElementById("progressFill");
 const progressText = document.getElementById("progressText");
 const resultStars = document.getElementById("resultStars");
+const soalKata = document.getElementById("soalKata");
+const levelSwitch = document.getElementById("levelSwitch");
 
 /* Bintang kecil yang terbang dari tombol jawaban */
 function hujanBintang(tombol) {
@@ -295,6 +313,8 @@ function hujanBintang(tombol) {
 }
 
 const JUMLAH_SOAL = 6;
+const JUMLAH_SOAL_SULIT = 8;
+let levelKuis = "mudah";
 let soal = [];
 let nomorSoal = 0;
 let nilai = 0;
@@ -308,8 +328,24 @@ function acak(arr) {
     .map((o) => o.v);
 }
 
+/* Susun soal sesuai tingkat: mudah (6 soal) atau sulit (8 soal campuran) */
+function buatSoalKuis() {
+  if (levelKuis === "sulit") {
+    const bank = acak(KUIS_SULIT_BANK);
+    const dengar = bank.slice(0, 3).map((k) => ({ tipe: "dengar", kata: k.kata, suku: k.suku, emoji: k.emoji }));
+    const baca = bank.slice(3, 6).map((k) => ({ tipe: "baca", kata: k.kata, suku: k.suku, emoji: k.emoji }));
+    const huruf = acak(HURUF.filter((h) => h.kata.length >= 4))
+      .slice(0, 2)
+      .map((h) => ({ tipe: "huruf", huruf: h.h, kata: h.kata, emoji: h.emoji }));
+    return acak(dengar.concat(baca, huruf));
+  }
+  return acak(KUIS_BANK)
+    .slice(0, JUMLAH_SOAL)
+    .map((k) => ({ tipe: "dengar", kata: k.kata, suku: k.suku, emoji: k.emoji }));
+}
+
 function mulaiKuis() {
-  soal = acak(KUIS_BANK).slice(0, JUMLAH_SOAL);
+  soal = buatSoalKuis();
   nomorSoal = 0;
   nilai = 0;
   terkunci = false;
@@ -319,6 +355,10 @@ function mulaiKuis() {
   quizOptions.hidden = false;
   quizInstruction.hidden = false;
   btnReplay.hidden = false;
+  if (soalKata) {
+    soalKata.hidden = true;
+    soalKata.innerHTML = "";
+  }
   tampilkanSoal();
 }
 
@@ -336,29 +376,82 @@ function tampilkanSoal() {
   if (progressText) progressText.textContent = `Soal ${nomorSoal + 1} dari ${soal.length}`;
   if (progressFill) progressFill.style.width = `${(nomorSoal / soal.length) * 100}%`;
 
-  /* Pilihan gambar: 1 benar + 2 pengecoh */
-  const pengecoh = acak(KUIS_BANK.filter((k) => k.emoji !== kataSekarang.emoji)).slice(0, 2);
-  const pilihan = acak([kataSekarang, ...pengecoh]);
+  const tipe = kataSekarang.tipe;
+
+  /* Petunjuk dan kata yang ditampilkan */
+  if (tipe === "baca") {
+    quizInstruction.textContent = "Baca kata ini, lalu pilih gambarnya.";
+    if (soalKata) {
+      soalKata.hidden = false;
+      soalKata.className = "soal-kata";
+      soalKata.textContent = kataSekarang.kata;
+    }
+  } else if (tipe === "huruf") {
+    quizInstruction.textContent = "Pilih huruf pertama kata ini.";
+    if (soalKata) {
+      soalKata.hidden = false;
+      soalKata.className = "soal-kata soal-huruf";
+      soalKata.innerHTML = `<span class="soal-emoji" aria-hidden="true">${kataSekarang.emoji}</span>
+        <span class="soal-blank" aria-label="huruf pertama">?</span>
+        <span class="soal-sisa">${kataSekarang.kata.slice(1).toLowerCase()}</span>`;
+    }
+  } else {
+    quizInstruction.textContent =
+      levelKuis === "sulit" ? "Dengarkan baik-baik, lalu pilih gambarnya." : "Dengarkan kata, lalu pilih gambarnya.";
+    if (soalKata) {
+      soalKata.hidden = true;
+      soalKata.innerHTML = "";
+    }
+  }
+
+  /* Tombol dengar lagi hanya untuk soal dengar */
+  btnReplay.hidden = tipe !== "dengar";
+
+  /* Pilihan jawaban */
+  let pilihan = [];
+  if (tipe === "huruf") {
+    const salah = acak(HURUF.filter((h) => h.h !== kataSekarang.huruf)).slice(0, 2);
+    pilihan = acak([
+      { teks: kataSekarang.huruf, aria: kataSekarang.huruf, benar: true, huruf: true },
+      ...salah.map((h) => ({ teks: h.h, aria: h.h, benar: false, huruf: true }))
+    ]);
+    quizOptions.className = "quiz-options opsi-huruf";
+  } else {
+    /* Mudah: 1 benar + 2 pengecoh. Sulit: 1 benar + 3 pengecoh */
+    const bank = levelKuis === "sulit" ? KUIS_SULIT_BANK : KUIS_BANK;
+    const jumlahPengecoh = levelKuis === "sulit" ? 3 : 2;
+    const pengecoh = acak(bank.filter((k) => k.emoji !== kataSekarang.emoji && k.kata !== kataSekarang.kata)).slice(
+      0,
+      jumlahPengecoh
+    );
+    pilihan = acak([
+      { teks: kataSekarang.emoji, aria: kataSekarang.kata, benar: true, huruf: false },
+      ...pengecoh.map((k) => ({ teks: k.emoji, aria: k.kata, benar: false, huruf: false }))
+    ]);
+    quizOptions.className = levelKuis === "sulit" ? "quiz-options opsi-4" : "quiz-options";
+  }
 
   quizOptions.innerHTML = "";
   pilihan.forEach((item) => {
     const b = document.createElement("button");
-    b.className = "option-btn";
+    b.className = item.huruf ? "option-btn option-huruf" : "option-btn";
     b.type = "button";
-    b.textContent = item.emoji;
-    b.setAttribute("aria-label", item.kata);
+    b.textContent = item.teks;
+    b.setAttribute("aria-label", item.aria);
     b.addEventListener("click", () => jawab(b, item));
     quizOptions.appendChild(b);
   });
 
-  /* Dengarkan kata setelah jeda singkat */
-  setTimeout(() => ucapkan(kataSekarang.kata, true), 350);
+  /* Suara sesuai jenis soal */
+  if (tipe === "dengar") setTimeout(() => ucapkan(kataSekarang.kata, true), 350);
+  else if (tipe === "baca") setTimeout(() => ucapkan("Baca kata ini", true), 350);
+  else setTimeout(() => ucapkan("Pilih huruf pertama", true), 350);
 }
 
 function jawab(tombol, item) {
   if (terkunci) return;
 
-  if (item.kata === kataSekarang.kata) {
+  if (item.benar) {
     terkunci = true;
     tombol.classList.add("correct");
     hujanBintang(tombol);
@@ -379,7 +472,7 @@ function jawab(tombol, item) {
     setTimeout(() => {
       tombol.classList.remove("wrong");
       quizFeedback.textContent = "";
-      ucapkan(kataSekarang.kata, true);
+      if (kataSekarang.tipe === "dengar") ucapkan(kataSekarang.kata, true);
     }, 900);
   }
 }
@@ -388,15 +481,20 @@ function selesaiKuis() {
   quizOptions.hidden = true;
   quizInstruction.hidden = true;
   btnReplay.hidden = true;
+  if (soalKata) {
+    soalKata.hidden = true;
+    soalKata.innerHTML = "";
+  }
   quizFeedback.textContent = "";
   quizResult.hidden = false;
 
   if (progressFill) progressFill.style.width = "100%";
   if (progressText) progressText.textContent = "Selesai";
 
-  /* Simpan rekor bila nilai lebih tinggi */
-  const rekorLama = Number(simpanan.baca("paud_rekor", 0)) || 0;
-  if (nilai > rekorLama) simpanan.tulis("paud_rekor", nilai);
+  /* Simpan rekor tiap tingkat bila nilai lebih tinggi */
+  const kunciRekor = levelKuis === "sulit" ? "paud_rekor_sulit" : "paud_rekor";
+  const rekorLama = Number(simpanan.baca(kunciRekor, 0)) || 0;
+  if (nilai > rekorLama) simpanan.tulis(kunciRekor, nilai);
   tampilkanRekor();
 
   /* Jumlah bintang sesuai jumlah jawaban benar */
@@ -419,6 +517,21 @@ btnReplay.addEventListener("click", () => {
 });
 
 btnAgain.addEventListener("click", mulaiKuis);
+
+/* Tombol pilih tingkat Mudah / Sulit */
+if (levelSwitch) {
+  levelSwitch.querySelectorAll(".level-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      levelKuis = btn.dataset.level === "sulit" ? "sulit" : "mudah";
+      levelSwitch.querySelectorAll(".level-btn").forEach((b) => {
+        const aktif = b === btn;
+        b.classList.toggle("active", aktif);
+        b.setAttribute("aria-pressed", String(aktif));
+      });
+      mulaiKuis();
+    });
+  });
+}
 
 /* ==========================================================
    Buku cerita dongeng Indonesia
@@ -662,10 +775,16 @@ if (mascotPhoto) {
 function tampilkanRekor() {
   const el = document.getElementById("rekor");
   if (!el) return;
-  const rekor = Number(simpanan.baca("paud_rekor", 0)) || 0;
-  if (rekor > 0) {
+  const rekorMudah = Number(simpanan.baca("paud_rekor", 0)) || 0;
+  const rekorSulit = Number(simpanan.baca("paud_rekor_sulit", 0)) || 0;
+
+  const baris = [];
+  if (rekorMudah > 0) baris.push(`Rekor kuis: ${rekorMudah} dari ${JUMLAH_SOAL} ⭐`);
+  if (rekorSulit > 0) baris.push(`Rekor kuis sulit: ${rekorSulit} dari ${JUMLAH_SOAL_SULIT} 🔥`);
+
+  if (baris.length) {
     el.hidden = false;
-    el.textContent = `Rekor kuis: ${rekor} dari ${JUMLAH_SOAL} ⭐`;
+    el.innerHTML = baris.map((b) => `<span>${b}</span>`).join("<br />");
   } else {
     el.hidden = true;
   }

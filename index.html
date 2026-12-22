@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Belajar Bahasa Indonesia - PAUD</title>
   <meta name="description" content="Media pembelajaran Bahasa Indonesia untuk anak PAUD: mengenal huruf, suku kata, dan kuis bersuara." />
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
 </head>
 <body>
 
@@ -100,6 +100,11 @@
       <div class="score" id="score">⭐ 0</div>
     </header>
 
+    <div class="level-switch" id="levelSwitch" role="group" aria-label="Pilih tingkat kuis">
+      <button class="level-btn active" type="button" data-level="mudah" aria-pressed="true">🙂 Mudah</button>
+      <button class="level-btn" type="button" data-level="sulit" aria-pressed="false">🔥 Sulit</button>
+    </div>
+
     <div class="progress" aria-hidden="true">
       <div class="progress-fill" id="progressFill"></div>
     </div>
@@ -107,6 +112,8 @@
 
     <div class="quiz-wrap">
       <p class="hint" id="quizInstruction">Dengarkan kata, lalu pilih gambarnya.</p>
+
+      <div class="soal-kata" id="soalKata" hidden></div>
 
       <button class="btn-speak btn-big" id="btnReplay">🔊 Dengar Lagi</button>
 
@@ -149,6 +156,6 @@
     </div>
   </section>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>
