@@ -1,797 +1,881 @@
 /* ==========================================================
-   Media Pembelajaran Bahasa Indonesia - PAUD
-   Isi: data huruf, suku kata, kata, dan kuis bersuara.
+   Petualangan Kebiasaan Baik
+   Aplikasi edukasi & gamifikasi kebiasaan baik anak 4-8 tahun.
    ========================================================== */
 
-/* ---------- Data huruf A - Z ---------- */
-const HURUF = [
-  { h: "A", kata: "Apel", emoji: "🍎" },
-  { h: "B", kata: "Bola", emoji: "⚽" },
-  { h: "C", kata: "Cabai", emoji: "🌶️" },
-  { h: "D", kata: "Domba", emoji: "🐑" },
-  { h: "E", kata: "Es Krim", emoji: "🍦" },
-  { h: "F", kata: "Foto", emoji: "📷" },
-  { h: "G", kata: "Gajah", emoji: "🐘" },
-  { h: "H", kata: "Harimau", emoji: "🐯" },
-  { h: "I", kata: "Ikan", emoji: "🐟" },
-  { h: "J", kata: "Jeruk", emoji: "🍊" },
-  { h: "K", kata: "Kucing", emoji: "🐱" },
-  { h: "L", kata: "Lampu", emoji: "💡" },
-  { h: "M", kata: "Matahari", emoji: "☀️" },
-  { h: "N", kata: "Nanas", emoji: "🍍" },
-  { h: "O", kata: "Obat", emoji: "💊" },
-  { h: "P", kata: "Pisang", emoji: "🍌" },
-  { h: "Q", kata: "Quran", emoji: "📖" },
-  { h: "R", kata: "Roti", emoji: "🍞" },
-  { h: "S", kata: "Sapi", emoji: "🐄" },
-  { h: "T", kata: "Topi", emoji: "👒" },
-  { h: "U", kata: "Ular", emoji: "🐍" },
-  { h: "V", kata: "Vas Bunga", emoji: "🏺" },
-  { h: "W", kata: "Wortel", emoji: "🥕" },
-  { h: "X", kata: "Xilofon", emoji: "🎼" },
-  { h: "Y", kata: "Yoyo", emoji: "🪀" },
-  { h: "Z", kata: "Zebra", emoji: "🦓" }
+const KUNCI = "petualangan_kebiasaan_v1";
+const BINTANG_MISI = 10;
+const BINTANG_PER_LEVEL = 50;
+const ENERGI_MAKS = 100;
+
+/* ---------- Data bawaan ---------- */
+const MISI_BAWAAN = [
+  { id: "m1", judul: "Bangun & merapikan tempat tidur", emoji: "🛏️", kategori: "pagi" },
+  { id: "m2", judul: "Sikat gigi pagi", emoji: "🪥", kategori: "pagi" },
+  { id: "m3", judul: "Sarapan habis", emoji: "🍳", kategori: "pagi" },
+  { id: "m4", judul: "Merapikan mainan", emoji: "🧸", kategori: "siang" },
+  { id: "m5", judul: "Cuci tangan sebelum makan", emoji: "🧼", kategori: "siang" },
+  { id: "m6", judul: "Belajar / membaca 15 menit", emoji: "📚", kategori: "siang" },
+  { id: "m7", judul: "Sikat gigi malam", emoji: "🌙", kategori: "malam" },
+  { id: "m8", judul: "Berdoa sebelum tidur", emoji: "🙏", kategori: "malam" },
+  { id: "m9", judul: "Tidur tepat waktu", emoji: "😴", kategori: "malam" }
 ];
 
-/* ---------- Data suku kata ---------- */
-const KONSONAN = ["b", "c", "d", "g", "h", "j", "k", "l", "m", "n", "p", "r", "s", "t"];
-const VOKAL = ["a", "i", "u", "e", "o"];
-
-/* ---------- Data kata dua suku kata ---------- */
-const KATA = [
-  { kata: "baca", suku: ["ba", "ca"], emoji: "📖" },
-  { kata: "bola", suku: ["bo", "la"], emoji: "⚽" },
-  { kata: "buku", suku: ["bu", "ku"], emoji: "📚" },
-  { kata: "sapi", suku: ["sa", "pi"], emoji: "🐄" },
-  { kata: "kuda", suku: ["ku", "da"], emoji: "🐴" },
-  { kata: "mata", suku: ["ma", "ta"], emoji: "👁️" },
-  { kata: "kaki", suku: ["ka", "ki"], emoji: "🦶" },
-  { kata: "roti", suku: ["ro", "ti"], emoji: "🍞" },
-  { kata: "meja", suku: ["me", "ja"], emoji: "🪑" },
-  { kata: "topi", suku: ["to", "pi"], emoji: "👒" },
-  { kata: "nasi", suku: ["na", "si"], emoji: "🍚" },
-  { kata: "gigi", suku: ["gi", "gi"], emoji: "🦷" }
+const KATEGORI = [
+  { id: "pagi", nama: "Pagi Hari", ikon: "🌅" },
+  { id: "siang", nama: "Siang & Sore", ikon: "☀️" },
+  { id: "malam", nama: "Malam Hari", ikon: "🌙" }
 ];
 
-/* ---------- Data untuk kuis (audio lalu pilih gambar) ---------- */
-const KUIS_BANK = KATA.concat([
-  { kata: "gajah", suku: ["ga", "jah"], emoji: "🐘" },
-  { kata: "ikan", suku: ["i", "kan"], emoji: "🐟" },
-  { kata: "pisang", suku: ["pi", "sang"], emoji: "🍌" },
-  { kata: "kucing", suku: ["ku", "cing"], emoji: "🐱" }
-]);
+const HEWAN = [
+  { id: "kucing", nama: "Kucing Ceria", emoji: "🐱" },
+  { id: "naga", nama: "Naga Kecil", emoji: "🐲" },
+  { id: "kelinci", nama: "Kelinci Manis", emoji: "🐰" },
+  { id: "panda", nama: "Panda Lucu", emoji: "🐼" }
+];
 
-/* ---------- Bank kata tambahan untuk kuis sulit ---------- */
-const KUIS_SULIT_BANK = KUIS_BANK.concat([
-  { kata: "kelinci", suku: ["ke", "lin", "ci"], emoji: "🐰" },
-  { kata: "bebek", suku: ["be", "bek"], emoji: "🦆" },
-  { kata: "jerapah", suku: ["je", "ra", "pah"], emoji: "🦒" },
-  { kata: "semut", suku: ["se", "mut"], emoji: "🐜" },
-  { kata: "kupu-kupu", suku: ["ku", "pu", "ku", "pu"], emoji: "🦋" },
-  { kata: "sepatu", suku: ["se", "pa", "tu"], emoji: "👟" },
-  { kata: "payung", suku: ["pa", "yung"], emoji: "☂️" },
-  { kata: "bintang", suku: ["bin", "tang"], emoji: "⭐" },
-  { kata: "sepeda", suku: ["se", "pe", "da"], emoji: "🚲" },
-  { kata: "harimau", suku: ["ha", "ri", "mau"], emoji: "🐯" },
-  { kata: "bendera", suku: ["ben", "de", "ra"], emoji: "🚩" },
-  { kata: "pelangi", suku: ["pe", "la", "ngi"], emoji: "🌈" }
-]);
+const AVATAR = ["🧒", "👧", "👦", "🧑‍🎓", "👶"];
+
+const MAKANAN = [
+  { id: "apel", nama: "Apel", emoji: "🍎", harga: 20, energi: 10 },
+  { id: "ikan", nama: "Ikan", emoji: "🐟", harga: 30, energi: 15 },
+  { id: "kue", nama: "Kue", emoji: "🧁", harga: 40, energi: 25 }
+];
+
+const AKSESORI = [
+  { id: "topi", nama: "Topi", emoji: "🎩", harga: 50 },
+  { id: "kacamata", nama: "Kacamata", emoji: "🕶️", harga: 60 },
+  { id: "pita", nama: "Pita", emoji: "🎀", harga: 40 }
+];
+
+/* ---------- Bantuan ---------- */
+function tanggalKunci(d = new Date()) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const h = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${h}`;
+}
+
+function hariIni() {
+  return tanggalKunci(new Date());
+}
+
+/* ---------- Struktur data (siap dipindah ke database saat ada login) ---------- */
+function dataBaru() {
+  return {
+    versi: 1,
+    nama: "Adik",
+    avatar: "🧒",
+    hewan: "kucing",
+    bintang: 0,
+    energi: 60,
+    misi: MISI_BAWAAN.map((m) => ({ ...m })),
+    hari: hariIni(),
+    selesai: {},          // { "2026-12-22": ["m1", "m2"] }
+    riwayat: {},          // { "2026-12-22": 3 } jumlah misi selesai per hari
+    makanan: { apel: 0, ikan: 0, kue: 0 }, // tas makanan
+    aksesori: { topi: false, kacamata: false, pita: false }, // sudah dimiliki
+    dipakai: { topi: false, kacamata: false, pita: false }   // sedang dipakai
+  };
+}
+
+let state = muatState();
+
+function muatState() {
+  try {
+    const mentah = localStorage.getItem(KUNCI);
+    if (!mentah) return dataBaru();
+    const data = JSON.parse(mentah);
+    const dasar = dataBaru();
+    const gabung = { ...dasar, ...data };
+    gabung.makanan = { ...dasar.makanan, ...(data.makanan || {}) };
+    gabung.aksesori = { ...dasar.aksesori, ...(data.aksesori || {}) };
+    gabung.dipakai = { ...dasar.dipakai, ...(data.dipakai || {}) };
+    if (!Array.isArray(gabung.misi)) gabung.misi = dasar.misi;
+    if (!gabung.selesai || typeof gabung.selesai !== "object") gabung.selesai = {};
+    if (!gabung.riwayat || typeof gabung.riwayat !== "object") gabung.riwayat = {};
+    return gabung;
+  } catch (e) {
+    return dataBaru();
+  }
+}
+
+function simpanState() {
+  try {
+    localStorage.setItem(KUNCI, JSON.stringify(state));
+  } catch (e) {
+    /* penyimpanan tidak tersedia, abaikan */
+  }
+}
+
+/* Ganti hari: misi harian otomatis kosong lagi */
+function cekHariBaru() {
+  const hari = hariIni();
+  if (state.hari !== hari) {
+    state.hari = hari;
+    state.selesai[hari] = state.selesai[hari] || [];
+    simpanState();
+  }
+  if (!Array.isArray(state.selesai[hari])) state.selesai[hari] = [];
+  return hari;
+}
+
+function selesaiHariIni() {
+  const hari = cekHariBaru();
+  const ada = new Set(state.misi.map((m) => m.id));
+  return state.selesai[hari].filter((id) => ada.has(id));
+}
 
 /* ==========================================================
-   Penyimpanan sederhana (suara, huruf yang sudah dibuka, rekor)
+   Efek suara (Web Audio API, tanpa file audio)
    ========================================================== */
-const simpanan = {
-  baca(kunci, cadangan) {
+let konteksAudio = null;
+
+function dapatkanAudio() {
+  if (!konteksAudio) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
     try {
-      const isi = localStorage.getItem(kunci);
-      return isi === null ? cadangan : JSON.parse(isi);
+      konteksAudio = new AC();
     } catch (e) {
-      return cadangan;
-    }
-  },
-  tulis(kunci, nilai) {
-    try {
-      localStorage.setItem(kunci, JSON.stringify(nilai));
-    } catch (e) {
-      /* penyimpanan tidak tersedia, abaikan */
+      return null;
     }
   }
-};
+  if (konteksAudio.state === "suspended") konteksAudio.resume();
+  return konteksAudio;
+}
+
+function nada(audio, frekuensi, mulai, durasi, jenis = "triangle", volume = 0.18) {
+  const osilator = audio.createOscillator();
+  const pengatur = audio.createGain();
+  osilator.type = jenis;
+  osilator.frequency.setValueAtTime(frekuensi, audio.currentTime + mulai);
+  pengatur.gain.setValueAtTime(0.0001, audio.currentTime + mulai);
+  pengatur.gain.exponentialRampToValueAtTime(volume, audio.currentTime + mulai + 0.02);
+  pengatur.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + mulai + durasi);
+  osilator.connect(pengatur);
+  pengatur.connect(audio.destination);
+  osilator.start(audio.currentTime + mulai);
+  osilator.stop(audio.currentTime + mulai + durasi + 0.05);
+}
+
+function bunyiCeria() {
+  const audio = dapatkanAudio();
+  if (!audio) return;
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => nada(audio, f, i * 0.11, 0.24));
+}
+
+function bunyiKlik() {
+  const audio = dapatkanAudio();
+  if (!audio) return;
+  nada(audio, 880, 0, 0.12, "sine", 0.12);
+}
+
+function bunyiBelanja() {
+  const audio = dapatkanAudio();
+  if (!audio) return;
+  nada(audio, 660, 0, 0.12, "square", 0.08);
+  nada(audio, 990, 0.1, 0.18, "triangle", 0.15);
+}
+
+function bunyiSalah() {
+  const audio = dapatkanAudio();
+  if (!audio) return;
+  nada(audio, 220, 0, 0.18, "sawtooth", 0.08);
+  nada(audio, 180, 0.14, 0.2, "sawtooth", 0.08);
+}
 
 /* ==========================================================
-   Suara (Text to Speech Bahasa Indonesia)
+   Konfeti dan pesan singkat
    ========================================================== */
-let suaraNyala = simpanan.baca("paud_suara", true) !== false;
-let voiceIndo = null;
+const konfetiLayar = document.getElementById("konfetiLayar");
+const toastEl = document.getElementById("toast");
+let toastTimer = null;
 
-function pilihSuara() {
-  if (!("speechSynthesis" in window)) return;
-  const daftar = window.speechSynthesis.getVoices();
-  voiceIndo =
-    daftar.find((v) => v.lang && v.lang.toLowerCase().startsWith("id")) ||
-    daftar.find((v) => /indones/i.test(v.name)) ||
-    null;
+function terbangkanKonfeti() {
+  const simbol = ["⭐", "🌟", "✨", "🎉", "💛", "🎈", "🌈"];
+  for (let i = 0; i < 26; i++) {
+    const k = document.createElement("span");
+    k.className = "konfeti";
+    k.textContent = simbol[Math.floor(Math.random() * simbol.length)];
+    k.style.left = Math.random() * 100 + "vw";
+    k.style.fontSize = 1 + Math.random() * 1.4 + "rem";
+    const durasi = 1.6 + Math.random() * 1.4;
+    k.style.animationDuration = durasi + "s";
+    k.style.animationDelay = Math.random() * 0.3 + "s";
+    konfetiLayar.appendChild(k);
+    setTimeout(() => k.remove(), (durasi + 0.6) * 1000);
+  }
 }
 
-if ("speechSynthesis" in window) {
-  pilihSuara();
-  window.speechSynthesis.onvoiceschanged = pilihSuara;
-}
-
-function ucapkan(teks, lambat = false) {
-  if (!suaraNyala || !("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-
-  const u = new SpeechSynthesisUtterance(teks);
-  u.lang = "id-ID";
-  if (voiceIndo) u.voice = voiceIndo;
-  u.rate = lambat ? 0.7 : 0.9;
-  u.pitch = 1.1;
-  window.speechSynthesis.speak(u);
+function pesan(teks) {
+  toastEl.textContent = teks;
+  toastEl.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toastEl.hidden = true;
+  }, 2200);
 }
 
 /* ==========================================================
-   Perpindahan layar
+   Pindah layar
    ========================================================== */
 function pindahLayar(nama) {
   document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
   const tujuan = document.getElementById(nama);
   if (tujuan) tujuan.classList.add("active");
-  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
 
-  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  if (nama === "kuis") mulaiKuis();
-  if (nama === "cerita") bukaDaftarCerita();
-}
-
-document.querySelectorAll("[data-go]").forEach((btn) => {
-  btn.addEventListener("click", () => pindahLayar(btn.dataset.go));
-});
-
-/* Tombol suara */
-const tombolSuara = document.getElementById("soundToggle");
-
-function gambarTombolSuara() {
-  tombolSuara.setAttribute("aria-pressed", String(suaraNyala));
-  tombolSuara.textContent = suaraNyala ? "🔊 Suara: Nyala" : "🔇 Suara: Mati";
-}
-gambarTombolSuara();
-
-tombolSuara.addEventListener("click", () => {
-  suaraNyala = !suaraNyala;
-  simpanan.tulis("paud_suara", suaraNyala);
-  gambarTombolSuara();
-  if (!suaraNyala && "speechSynthesis" in window) window.speechSynthesis.cancel();
-});
-
-/* ==========================================================
-   Layar Huruf
-   ========================================================== */
-const letterGrid = document.getElementById("letterGrid");
-const letterCard = document.getElementById("letterCard");
-const letterBig = document.getElementById("letterBig");
-const letterEmoji = document.getElementById("letterEmoji");
-const letterWord = document.getElementById("letterWord");
-const btnSpeakLetter = document.getElementById("btnSpeakLetter");
-
-let hurufAktif = HURUF[0];
-const tombolHuruf = new Map();
-let hurufDibuka = simpanan.baca("paud_huruf", []);
-if (!Array.isArray(hurufDibuka)) hurufDibuka = [];
-const letterProgress = document.getElementById("letterProgress");
-
-HURUF.forEach((item) => {
-  const b = document.createElement("button");
-  b.className = "letter-btn";
-  b.type = "button";
-  b.textContent = item.h;
-  b.setAttribute("aria-label", `Huruf ${item.h}, contoh ${item.kata}`);
-  b.addEventListener("click", () => tampilkanHuruf(item, b));
-  letterGrid.appendChild(b);
-  tombolHuruf.set(item.h, b);
-});
-
-function perbaruiHuruf() {
-  tombolHuruf.forEach((tombol, huruf) => {
-    tombol.classList.toggle("done", hurufDibuka.includes(huruf));
-  });
-  if (letterProgress) {
-    letterProgress.textContent = `${hurufDibuka.length} / ${HURUF.length}`;
-  }
-}
-
-perbaruiHuruf();
-
-function tampilkanHuruf(item, tombol) {
-  hurufAktif = item;
-  document.querySelectorAll(".letter-btn").forEach((b) => b.classList.remove("chosen"));
-  if (tombol) tombol.classList.add("chosen");
-
-  if (!hurufDibuka.includes(item.h)) {
-    hurufDibuka.push(item.h);
-    simpanan.tulis("paud_huruf", hurufDibuka);
-    perbaruiHuruf();
-  }
-
-  letterBig.textContent = item.h;
-  letterEmoji.textContent = item.emoji;
-  letterWord.textContent = item.kata;
-  letterCard.hidden = false;
-  letterCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
-
-  ucapkan(`${item.h}, ${item.kata}`);
-}
-
-btnSpeakLetter.addEventListener("click", () => {
-  ucapkan(`${hurufAktif.h}, ${hurufAktif.kata}`, true);
-});
-
-/* ==========================================================
-   Layar Suku Kata
-   ========================================================== */
-const syllableTable = document.getElementById("syllableTable");
-const wordGrid = document.getElementById("wordGrid");
-
-/* Baris pertama: huruf vokal */
-const barisVokal = document.createElement("div");
-barisVokal.className = "syllable-row";
-VOKAL.forEach((v) => {
-  const tombol = document.createElement("button");
-  tombol.className = "syllable-btn";
-  tombol.type = "button";
-  tombol.textContent = v;
-  tombol.setAttribute("aria-label", `Suku kata ${v}`);
-  tombol.addEventListener("click", () => ucapkan(v));
-  barisVokal.appendChild(tombol);
-});
-syllableTable.appendChild(barisVokal);
-
-/* Baris konsonan + vokal */
-KONSONAN.forEach((k) => {
-  const baris = document.createElement("div");
-  baris.className = "syllable-row";
-
-  VOKAL.forEach((v) => {
-    const suku = k + v;
-    const tombol = document.createElement("button");
-    tombol.className = "syllable-btn";
-    tombol.type = "button";
-    tombol.textContent = suku;
-    tombol.setAttribute("aria-label", `Suku kata ${suku}`);
-    tombol.addEventListener("click", () => ucapkan(suku, true));
-    baris.appendChild(tombol);
+  document.querySelectorAll(".nav-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.go === nama);
   });
 
-  syllableTable.appendChild(baris);
-});
+  if (nama === "dashboard") gambarBeranda();
+  if (nama === "misi") gambarMisi();
+  if (nama === "toko") gambarToko();
+  if (nama === "orangtua") gambarAreaOrtu();
 
-/* Kartu kata */
-KATA.forEach((item) => {
-  const b = document.createElement("button");
-  b.className = "word-btn";
-  b.type = "button";
-  b.setAttribute("aria-label", `Baca kata ${item.kata}`);
-  b.innerHTML = `
-    <span class="word-emoji" aria-hidden="true">${item.emoji}</span>
-    <span class="word-text">${item.kata}</span>
-    <span class="word-split">${item.suku.join(" - ")}</span>
-  `;
-  b.addEventListener("click", () => ucapkan(item.kata, true));
-  wordGrid.appendChild(b);
-});
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
 
 /* ==========================================================
-   Layar Kuis
+   Beranda
    ========================================================== */
-const quizOptions = document.getElementById("quizOptions");
-const quizFeedback = document.getElementById("quizFeedback");
-const quizResult = document.getElementById("quizResult");
-const resultText = document.getElementById("resultText");
-const scoreEl = document.getElementById("score");
-const btnReplay = document.getElementById("btnReplay");
-const btnAgain = document.getElementById("btnAgain");
-const quizInstruction = document.getElementById("quizInstruction");
-const progressFill = document.getElementById("progressFill");
-const progressText = document.getElementById("progressText");
-const resultStars = document.getElementById("resultStars");
-const soalKata = document.getElementById("soalKata");
-const levelSwitch = document.getElementById("levelSwitch");
+const avatarAnak = document.getElementById("avatarAnak");
+const namaAnak = document.getElementById("namaAnak");
+const jumlahBintang = document.getElementById("jumlahBintang");
+const levelAnak = document.getElementById("levelAnak");
+const levelFill = document.getElementById("levelFill");
+const levelInfo = document.getElementById("levelInfo");
+const petStage = document.getElementById("petStage");
+const petEmoji = document.getElementById("petEmoji");
+const petNama = document.getElementById("petNama");
+const accTopi = document.getElementById("accTopi");
+const accKacamata = document.getElementById("accKacamata");
+const accPita = document.getElementById("accPita");
+const energiFill = document.getElementById("energiFill");
+const energiAngka = document.getElementById("energiAngka");
+const ringkasHari = document.getElementById("ringkasHari");
+const btnBeriMakan = document.getElementById("btnBeriMakan");
 
-/* Bintang kecil yang terbang dari tombol jawaban */
-function hujanBintang(tombol) {
-  const kotak = tombol.getBoundingClientRect();
-  for (let i = 0; i < 6; i++) {
-    const bintang = document.createElement("span");
-    bintang.className = "bintang-terbang";
-    bintang.textContent = "⭐";
-    bintang.style.left = `${kotak.left + kotak.width / 2 - 16 + (Math.random() - 0.5) * 60}px`;
-    bintang.style.top = `${kotak.top + kotak.height / 2 - 16}px`;
-    bintang.style.animationDelay = `${i * 0.06}s`;
-    document.body.appendChild(bintang);
-    setTimeout(() => bintang.remove(), 1400);
+function infoHewan(id) {
+  return HEWAN.find((h) => h.id === id) || HEWAN[0];
+}
+
+function gambarBeranda() {
+  cekHariBaru();
+
+  avatarAnak.textContent = state.avatar;
+  namaAnak.textContent = state.nama;
+
+  const total = state.bintang;
+  const level = Math.floor(total / BINTANG_PER_LEVEL) + 1;
+  const sisa = total % BINTANG_PER_LEVEL;
+
+  jumlahBintang.textContent = total;
+  levelAnak.textContent = level;
+  levelFill.style.width = (sisa / BINTANG_PER_LEVEL) * 100 + "%";
+  levelFill.parentElement.setAttribute("aria-valuenow", sisa);
+  levelFill.parentElement.setAttribute("aria-valuemax", BINTANG_PER_LEVEL);
+  levelInfo.textContent =
+    sisa === 0
+      ? `Level ${level}! Kumpulkan ${BINTANG_PER_LEVEL} bintang untuk naik level`
+      : `${BINTANG_PER_LEVEL - sisa} bintang lagi untuk naik ke level ${level + 1}`;
+
+  const hewan = infoHewan(state.hewan);
+  petEmoji.textContent = hewan.emoji;
+  petNama.textContent = hewan.nama;
+
+  accTopi.hidden = !state.dipakai.topi;
+  accKacamata.hidden = !state.dipakai.kacamata;
+  accPita.hidden = !state.dipakai.pita;
+
+  const energi = Math.max(0, Math.min(ENERGI_MAKS, state.energi));
+  energiFill.style.width = energi + "%";
+  energiAngka.textContent = energi + "%";
+
+  const selesai = selesaiHariIni().length;
+  const totalMisi = state.misi.length;
+  ringkasHari.textContent = `Hari ini: ${selesai} dari ${totalMisi} misi selesai`;
+
+  const adaMakanan = MAKANAN.some((m) => (state.makanan[m.id] || 0) > 0);
+  btnBeriMakan.textContent = adaMakanan ? "🍽️ Beri Makan" : "🍎 Cari Makanan di Toko";
+}
+
+function lompatHewan(teksHati = "💖") {
+  const hati = document.getElementById("hatiTerbang");
+  petStage.classList.remove("melompat");
+  void petStage.offsetWidth;
+  petStage.classList.add("melompat");
+  hati.textContent = teksHati;
+  hati.classList.remove("terbang");
+  void hati.offsetWidth;
+  hati.classList.add("terbang");
+  setTimeout(() => petStage.classList.remove("melompat"), 700);
+}
+
+function mainDenganHewan() {
+  lompatHewan("💖");
+  bunyiKlik();
+}
+
+petStage.addEventListener("click", mainDenganHewan);
+petStage.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    mainDenganHewan();
   }
-}
+});
 
-const JUMLAH_SOAL = 6;
-const JUMLAH_SOAL_SULIT = 8;
-let levelKuis = "mudah";
-let soal = [];
-let nomorSoal = 0;
-let nilai = 0;
-let terkunci = false;
-let kataSekarang = null;
-
-function acak(arr) {
-  return arr
-    .map((v) => ({ v, r: Math.random() }))
-    .sort((a, b) => a.r - b.r)
-    .map((o) => o.v);
-}
-
-/* Susun soal sesuai tingkat: mudah (6 soal) atau sulit (8 soal campuran) */
-function buatSoalKuis() {
-  if (levelKuis === "sulit") {
-    const bank = acak(KUIS_SULIT_BANK);
-    const dengar = bank.slice(0, 3).map((k) => ({ tipe: "dengar", kata: k.kata, suku: k.suku, emoji: k.emoji }));
-    const baca = bank.slice(3, 6).map((k) => ({ tipe: "baca", kata: k.kata, suku: k.suku, emoji: k.emoji }));
-    const huruf = acak(HURUF.filter((h) => h.kata.length >= 4))
-      .slice(0, 2)
-      .map((h) => ({ tipe: "huruf", huruf: h.h, kata: h.kata, emoji: h.emoji }));
-    return acak(dengar.concat(baca, huruf));
+function beriMakan() {
+  const stok = MAKANAN.find((m) => (state.makanan[m.id] || 0) > 0);
+  if (!stok) {
+    pesan("Belum ada makanan. Yuk beli di Toko!");
+    bunyiSalah();
+    return;
   }
-  return acak(KUIS_BANK)
-    .slice(0, JUMLAH_SOAL)
-    .map((k) => ({ tipe: "dengar", kata: k.kata, suku: k.suku, emoji: k.emoji }));
+  state.makanan[stok.id] -= 1;
+  state.energi = Math.min(ENERGI_MAKS, state.energi + stok.energi);
+  simpanState();
+  gambarBeranda();
+  lompatHewan(stok.emoji);
+  bunyiCeria();
+  pesan(`${infoHewan(state.hewan).nama} makan ${stok.nama}! +${stok.energi}% kebahagiaan`);
 }
 
-function mulaiKuis() {
-  soal = buatSoalKuis();
-  nomorSoal = 0;
-  nilai = 0;
-  terkunci = false;
-  scoreEl.textContent = "⭐ 0";
-  if (progressFill) progressFill.style.width = "0%";
-  quizResult.hidden = true;
-  quizOptions.hidden = false;
-  quizInstruction.hidden = false;
-  btnReplay.hidden = false;
-  if (soalKata) {
-    soalKata.hidden = true;
-    soalKata.innerHTML = "";
-  }
-  tampilkanSoal();
-}
+btnBeriMakan.addEventListener("click", beriMakan);
 
-function tampilkanSoal() {
-  if (nomorSoal >= soal.length) {
-    selesaiKuis();
+/* ==========================================================
+   Misi Harian
+   ========================================================== */
+const daftarMisiEl = document.getElementById("daftarMisi");
+const bintangMisiEl = document.getElementById("bintangMisi");
+
+function gambarMisi() {
+  const hari = cekHariBaru();
+  const selesai = new Set(selesaiHariIni());
+  bintangMisiEl.textContent = state.bintang;
+
+  daftarMisiEl.innerHTML = "";
+
+  if (!state.misi.length) {
+    const kosong = document.createElement("p");
+    kosong.className = "hint";
+    kosong.textContent = "Belum ada misi. Orang tua bisa menambah misi di Area Orang Tua.";
+    daftarMisiEl.appendChild(kosong);
     return;
   }
 
-  kataSekarang = soal[nomorSoal];
-  quizFeedback.textContent = "";
-  quizFeedback.classList.remove("bad");
-  terkunci = false;
+  KATEGORI.forEach((kat) => {
+    const misiKat = state.misi.filter((m) => m.kategori === kat.id);
+    if (!misiKat.length) return;
 
-  if (progressText) progressText.textContent = `Soal ${nomorSoal + 1} dari ${soal.length}`;
-  if (progressFill) progressFill.style.width = `${(nomorSoal / soal.length) * 100}%`;
+    const kotak = document.createElement("div");
+    kotak.className = "kelompok-misi";
 
-  const tipe = kataSekarang.tipe;
+    const judul = document.createElement("h3");
+    judul.className = "kelompok-judul";
+    judul.innerHTML = `<span class="ikon" aria-hidden="true">${kat.ikon}</span>${kat.nama}`;
+    kotak.appendChild(judul);
 
-  /* Petunjuk dan kata yang ditampilkan */
-  if (tipe === "baca") {
-    quizInstruction.textContent = "Baca kata ini, lalu pilih gambarnya.";
-    if (soalKata) {
-      soalKata.hidden = false;
-      soalKata.className = "soal-kata";
-      soalKata.textContent = kataSekarang.kata;
-    }
-  } else if (tipe === "huruf") {
-    quizInstruction.textContent = "Pilih huruf pertama kata ini.";
-    if (soalKata) {
-      soalKata.hidden = false;
-      soalKata.className = "soal-kata soal-huruf";
-      soalKata.innerHTML = `<span class="soal-emoji" aria-hidden="true">${kataSekarang.emoji}</span>
-        <span class="soal-blank" aria-label="huruf pertama">?</span>
-        <span class="soal-sisa">${kataSekarang.kata.slice(1).toLowerCase()}</span>`;
-    }
-  } else {
-    quizInstruction.textContent =
-      levelKuis === "sulit" ? "Dengarkan baik-baik, lalu pilih gambarnya." : "Dengarkan kata, lalu pilih gambarnya.";
-    if (soalKata) {
-      soalKata.hidden = true;
-      soalKata.innerHTML = "";
-    }
-  }
+    misiKat.forEach((m) => {
+      const sudah = selesai.has(m.id);
+      const baris = document.createElement("div");
+      baris.className = "misi-item" + (sudah ? " done" : "");
 
-  /* Tombol dengar lagi hanya untuk soal dengar */
-  btnReplay.hidden = tipe !== "dengar";
+      const emoji = document.createElement("span");
+      emoji.className = "misi-emoji";
+      emoji.setAttribute("aria-hidden", "true");
+      emoji.textContent = m.emoji || "⭐";
 
-  /* Pilihan jawaban */
-  let pilihan = [];
-  if (tipe === "huruf") {
-    const salah = acak(HURUF.filter((h) => h.h !== kataSekarang.huruf)).slice(0, 2);
-    pilihan = acak([
-      { teks: kataSekarang.huruf, aria: kataSekarang.huruf, benar: true, huruf: true },
-      ...salah.map((h) => ({ teks: h.h, aria: h.h, benar: false, huruf: true }))
-    ]);
-    quizOptions.className = "quiz-options opsi-huruf";
-  } else {
-    /* Mudah: 1 benar + 2 pengecoh. Sulit: 1 benar + 3 pengecoh */
-    const bank = levelKuis === "sulit" ? KUIS_SULIT_BANK : KUIS_BANK;
-    const jumlahPengecoh = levelKuis === "sulit" ? 3 : 2;
-    const pengecoh = acak(bank.filter((k) => k.emoji !== kataSekarang.emoji && k.kata !== kataSekarang.kata)).slice(
-      0,
-      jumlahPengecoh
-    );
-    pilihan = acak([
-      { teks: kataSekarang.emoji, aria: kataSekarang.kata, benar: true, huruf: false },
-      ...pengecoh.map((k) => ({ teks: k.emoji, aria: k.kata, benar: false, huruf: false }))
-    ]);
-    quizOptions.className = levelKuis === "sulit" ? "quiz-options opsi-4" : "quiz-options";
-  }
+      const teks = document.createElement("span");
+      teks.className = "misi-teks";
+      teks.textContent = m.judul;
 
-  quizOptions.innerHTML = "";
-  pilihan.forEach((item) => {
-    const b = document.createElement("button");
-    b.className = item.huruf ? "option-btn option-huruf" : "option-btn";
-    b.type = "button";
-    b.textContent = item.teks;
-    b.setAttribute("aria-label", item.aria);
-    b.addEventListener("click", () => jawab(b, item));
-    quizOptions.appendChild(b);
-  });
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-selesai";
+      btn.textContent = sudah ? "Selesai ✓" : "Selesai";
+      btn.setAttribute("aria-label", (sudah ? "Batalkan misi " : "Tandai selesai: ") + m.judul);
+      btn.addEventListener("click", () => ubahStatusMisi(m.id, hari));
 
-  /* Suara sesuai jenis soal */
-  if (tipe === "dengar") setTimeout(() => ucapkan(kataSekarang.kata, true), 350);
-  else if (tipe === "baca") setTimeout(() => ucapkan("Baca kata ini", true), 350);
-  else setTimeout(() => ucapkan("Pilih huruf pertama", true), 350);
-}
-
-function jawab(tombol, item) {
-  if (terkunci) return;
-
-  if (item.benar) {
-    terkunci = true;
-    tombol.classList.add("correct");
-    hujanBintang(tombol);
-    nilai += 1;
-    scoreEl.textContent = `⭐ ${nilai}`;
-    quizFeedback.classList.remove("bad");
-    quizFeedback.textContent = "Hebat! Benar 🎉";
-    ucapkan("Hebat! Benar");
-    setTimeout(() => {
-      nomorSoal += 1;
-      tampilkanSoal();
-    }, 1400);
-  } else {
-    tombol.classList.add("wrong");
-    quizFeedback.classList.add("bad");
-    quizFeedback.textContent = "Belum tepat. Coba lagi, ya!";
-    ucapkan("Coba lagi", true);
-    setTimeout(() => {
-      tombol.classList.remove("wrong");
-      quizFeedback.textContent = "";
-      if (kataSekarang.tipe === "dengar") ucapkan(kataSekarang.kata, true);
-    }, 900);
-  }
-}
-
-function selesaiKuis() {
-  quizOptions.hidden = true;
-  quizInstruction.hidden = true;
-  btnReplay.hidden = true;
-  if (soalKata) {
-    soalKata.hidden = true;
-    soalKata.innerHTML = "";
-  }
-  quizFeedback.textContent = "";
-  quizResult.hidden = false;
-
-  if (progressFill) progressFill.style.width = "100%";
-  if (progressText) progressText.textContent = "Selesai";
-
-  /* Simpan rekor tiap tingkat bila nilai lebih tinggi */
-  const kunciRekor = levelKuis === "sulit" ? "paud_rekor_sulit" : "paud_rekor";
-  const rekorLama = Number(simpanan.baca(kunciRekor, 0)) || 0;
-  if (nilai > rekorLama) simpanan.tulis(kunciRekor, nilai);
-  tampilkanRekor();
-
-  /* Jumlah bintang sesuai jumlah jawaban benar */
-  if (resultStars) {
-    const jumlahBintang = soal.length ? Math.max(1, Math.round((nilai / soal.length) * 5)) : 0;
-    resultStars.textContent = "⭐".repeat(jumlahBintang) + "☆".repeat(5 - jumlahBintang);
-  }
-
-  if (nilai === soal.length) {
-    resultText.textContent = `Kamu benar semua, ${nilai} dari ${soal.length}. Bintang lima untukmu!`;
-    ucapkan("Hebat sekali! Kamu benar semua.", true);
-  } else {
-    resultText.textContent = `Kamu benar ${nilai} dari ${soal.length}. Ayo coba lagi!`;
-    ucapkan(`Kamu benar ${nilai} dari ${soal.length}. Ayo coba lagi.`, true);
-  }
-}
-
-btnReplay.addEventListener("click", () => {
-  if (kataSekarang) ucapkan(kataSekarang.kata, true);
-});
-
-btnAgain.addEventListener("click", mulaiKuis);
-
-/* Tombol pilih tingkat Mudah / Sulit */
-if (levelSwitch) {
-  levelSwitch.querySelectorAll(".level-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      levelKuis = btn.dataset.level === "sulit" ? "sulit" : "mudah";
-      levelSwitch.querySelectorAll(".level-btn").forEach((b) => {
-        const aktif = b === btn;
-        b.classList.toggle("active", aktif);
-        b.setAttribute("aria-pressed", String(aktif));
-      });
-      mulaiKuis();
+      baris.appendChild(emoji);
+      baris.appendChild(teks);
+      baris.appendChild(btn);
+      kotak.appendChild(baris);
     });
+
+    daftarMisiEl.appendChild(kotak);
   });
 }
 
-/* ==========================================================
-   Buku cerita dongeng Indonesia
-   ========================================================== */
-const CERITA = [
-  {
-    judul: "Kancil dan Buaya",
-    emoji: "🐊",
-    halaman: [
-      { e: "🦌", t: "Kancil ingin menyeberang sungai. Di sungai banyak buaya." },
-      { e: "🐊", t: "Kancil memanggil buaya. Ayo berbaris, aku mau menghitung kalian." },
-      { e: "🐊🦌", t: "Buaya berbaris panjang. Kancil melompat dari punggung ke punggung." },
-      { e: "🏞️", t: "Kancil sampai di seberang. Terima kasih, Buaya!" },
-      { e: "😊", t: "Kancil pintar dan berani. Selesai." }
-    ]
-  },
-  {
-    judul: "Timun Mas",
-    emoji: "🥒",
-    halaman: [
-      { e: "👵", t: "Ibu ingin punya anak. Ia menanam biji timun di kebun." },
-      { e: "🥒", t: "Dari buah timun keluarlah bayi perempuan. Namanya Timun Mas." },
-      { e: "👹", t: "Raksasa ingin membawa Timun Mas. Ibu memberi bekal untuknya." },
-      { e: "🧂", t: "Timun Mas menabur garam dan cabai. Tiba-tiba ada hutan dan lautan." },
-      { e: "🏡", t: "Raksasa kalah. Timun Mas hidup bahagia dengan ibunya." }
-    ]
-  },
-  {
-    judul: "Bawang Merah dan Bawang Putih",
-    emoji: "🧅",
-    halaman: [
-      { e: "🧅", t: "Bawang Putih rajin. Bawang Merah suka marah." },
-      { e: "🧺", t: "Bawang Putih mencuci baju di sungai setiap hari." },
-      { e: "🐟", t: "Ikan kecil membantu Bawang Putih. Ia menemukan hadiah." },
-      { e: "👵", t: "Bawang Merah iri. Ia meniru, tetapi tidak sabar." },
-      { e: "💛", t: "Bawang Putih sabar dan baik hati. Ia hidup bahagia." }
-    ]
-  },
-  {
-    judul: "Malin Kundang",
-    emoji: "⛵",
-    halaman: [
-      { e: "👦", t: "Malin Kundang tinggal dengan ibunya. Mereka hidup sederhana." },
-      { e: "⛵", t: "Malin pergi ke negeri jauh. Ia bekerja dan menjadi kaya." },
-      { e: "👩", t: "Malin pulang. Ia tidak mau mengakui ibunya." },
-      { e: "🌩️", t: "Ibu sedih dan berdoa. Badai besar datang." },
-      { e: "🪨", t: "Malin berubah menjadi batu. Anak harus sayang pada ibu." }
-    ]
-  },
-  {
-    judul: "Keong Mas",
-    emoji: "🐚",
-    halaman: [
-      { e: "🐚", t: "Seorang nenek menemukan keong emas di sungai. Keong itu ajaib." },
-      { e: "👸", t: "Ternyata keong itu seorang putri yang baik hati. Namanya Candra Kirana." },
-      { e: "🧵", t: "Putri memasak dan menjahit untuk sang nenek. Nenek sangat senang." },
-      { e: "🐟", t: "Raksasa jahat ingin menangkapnya. Ikan ajaib datang menolong." },
-      { e: "👑", t: "Putri kembali ke istana. Ia hidup bahagia selamanya." }
-    ]
-  },
-  {
-    judul: "Danau Toba",
-    emoji: "🐟",
-    halaman: [
-      { e: "🎣", t: "Ikan besar tertangkap oleh seorang petani. Ikan itu bisa berbicara." },
-      { e: "🙏", t: "Ikan itu minta dilepas. Petani melepasnya dengan ikhlas." },
-      { e: "🐟", t: "Ikan memberi hadiah. Petani menjadi kaya." },
-      { e: "😠", t: "Anak petani makan ikan itu. Petani lupa janjinya." },
-      { e: "🌊", t: "Hujan turun sangat lebat. Terbentuklah Danau Toba. Anak harus menepati janji." }
-    ]
-  },
-  {
-    judul: "Sangkuriang",
-    emoji: "🌋",
-    halaman: [
-      { e: "🏹", t: "Sangkuriang suka berburu di hutan bersama anjingnya." },
-      { e: "👩", t: "Ia bertemu seorang ibu yang cantik. Ibu itu ibunya sendiri." },
-      { e: "⛵", t: "Ibunya minta dibuatkan danau dan perahu dalam satu malam." },
-      { e: "🌅", t: "Sangkuriang belum selesai. Fajar sudah datang." },
-      { e: "🌋", t: "Ia sangat sedih dan menendang perahu. Perahu itu menjadi Gunung Tangkuban Perahu." }
-    ]
-  },
-  {
-    judul: "Kancil dan Kura-kura",
-    emoji: "🐢",
-    halaman: [
-      { e: "🐢", t: "Kura-kura berjalan pelan. Kancil menertawakan kura-kura." },
-      { e: "🏁", t: "Mereka berlomba lari. Kancil lari sangat cepat." },
-      { e: "😴", t: "Kancil yakin menang. Ia tidur di bawah pohon." },
-      { e: "🚶", t: "Kura-kura terus melangkah. Ia tidak pernah berhenti." },
-      { e: "🏆", t: "Kura-kura menang. Jangan sombong, ya." }
-    ]
-  },
-  {
-    judul: "Roro Jonggrang",
-    emoji: "🛕",
-    halaman: [
-      { e: "👸", t: "Roro Jonggrang cantik dan baik. Banyak raja ingin menikahinya." },
-      { e: "🏰", t: "Bandung Bondowoso minta Roro Jonggrang jadi istrinya." },
-      { e: "🛕", t: "Roro Jonggrang minta dibuatkan seribu candi dalam satu malam." },
-      { e: "🐓", t: "Warga membangunkan ayam. Ayam berkokok, fajar pun datang." },
-      { e: "🙏", t: "Roro Jonggrang berubah menjadi patung. Cerita ini dari Jawa Tengah." }
-    ]
-  },
-  {
-    judul: "Lutung Kasarung",
-    emoji: "🐒",
-    halaman: [
-      { e: "👸", t: "Purbasari dicintai rakyat. Kakaknya iri dan mengusirnya ke hutan." },
-      { e: "🐒", t: "Di hutan Purbasari berteman dengan lutung yang baik." },
-      { e: "🌸", t: "Lutung membuat taman bunga indah untuk Purbasari." },
-      { e: "✨", t: "Lutung berubah menjadi pemuda tampan. Ia seorang dewa." },
-      { e: "👑", t: "Purbasari kembali ke istana. Ia menjadi ratu yang adil." }
-    ]
+function ubahStatusMisi(idMisi, hari) {
+  const daftar = state.selesai[hari] || (state.selesai[hari] = []);
+  const indeks = daftar.indexOf(idMisi);
+
+  if (indeks === -1) {
+    daftar.push(idMisi);
+    state.bintang += BINTANG_MISI;
+    state.energi = Math.min(ENERGI_MAKS, state.energi + BINTANG_MISI);
+    state.riwayat[hari] = daftar.length;
+
+    terbangkanKonfeti();
+    bunyiCeria();
+    const misi = state.misi.find((m) => m.id === idMisi);
+    pesan(`Hebat! +${BINTANG_MISI} bintang ⭐`);
+    simpanState();
+    gambarMisi();
+    if (misi) lompatHewan("💖");
+  } else {
+    daftar.splice(indeks, 1);
+    state.bintang = Math.max(0, state.bintang - BINTANG_MISI);
+    state.energi = Math.max(0, state.energi - BINTANG_MISI);
+    state.riwayat[hari] = daftar.length;
+    bunyiKlik();
+    simpanState();
+    gambarMisi();
   }
-];
+}
 
-const storyList = document.getElementById("storyList");
-const storyHint = document.getElementById("storyHint");
-const storyReader = document.getElementById("storyReader");
-const storyName = document.getElementById("storyName");
-const storyEmoji = document.getElementById("storyEmoji");
-const storyTextEl = document.getElementById("storyText");
-const storyPage = document.getElementById("storyPage");
-const btnStorySpeak = document.getElementById("btnStorySpeak");
-const btnStoryNext = document.getElementById("btnStoryNext");
-const btnStoryClose = document.getElementById("btnStoryClose");
+document.getElementById("btnResetHarian").addEventListener("click", () => {
+  const hari = cekHariBaru();
+  state.selesai[hari] = [];
+  state.riwayat[hari] = 0;
+  simpanState();
+  bunyiKlik();
+  gambarMisi();
+  pesan("Misi harian sudah direset. Semangat hari baru!");
+});
 
-let ceritaAktif = null;
-let halamanAktif = 0;
-let ceritaDibaca = simpanan.baca("paud_cerita", []);
-if (!Array.isArray(ceritaDibaca)) ceritaDibaca = [];
+/* ==========================================================
+   Toko Hadiah
+   ========================================================== */
+const tokoMakananEl = document.getElementById("tokoMakanan");
+const tokoAksesoriEl = document.getElementById("tokoAksesori");
+const tasMakananEl = document.getElementById("tasMakanan");
+const bintangTokoEl = document.getElementById("bintangToko");
 
-function gambarDaftarCerita() {
-  storyList.innerHTML = "";
-  CERITA.forEach((cerita, i) => {
-    const b = document.createElement("button");
-    b.className = "story-btn";
-    b.type = "button";
-    if (ceritaDibaca.includes(cerita.judul)) b.classList.add("done");
-    b.setAttribute("aria-label", `Baca cerita ${cerita.judul}`);
-    b.innerHTML = `
-      <span class="story-card-emoji" aria-hidden="true">${cerita.emoji}</span>
-      <span>
-        <span class="story-card-title">${cerita.judul}</span>
-        <span class="story-card-sub">${cerita.halaman.length} halaman</span>
-      </span>
+function gambarToko() {
+  bintangTokoEl.textContent = state.bintang;
+
+  /* Makanan */
+  tokoMakananEl.innerHTML = "";
+  MAKANAN.forEach((item) => {
+    const kartu = document.createElement("div");
+    kartu.className = "toko-kartu" + (state.bintang < item.harga ? " kurang" : "");
+    kartu.innerHTML = `
+      <span class="toko-emoji" aria-hidden="true">${item.emoji}</span>
+      <span class="toko-nama">${item.nama}</span>
+      <span class="toko-harga">⭐ ${item.harga}</span>
     `;
-    b.addEventListener("click", () => mulaiCerita(i));
-    storyList.appendChild(b);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-main";
+    btn.textContent = "Beli";
+    btn.setAttribute("aria-label", `Beli ${item.nama} dengan ${item.harga} bintang`);
+    btn.addEventListener("click", () => beliMakanan(item));
+    kartu.appendChild(btn);
+    tokoMakananEl.appendChild(kartu);
   });
-  const storyCount = document.getElementById("storyCount");
-  if (storyCount) storyCount.textContent = `${ceritaDibaca.length} / ${CERITA.length}`;
-}
 
-gambarDaftarCerita();
+  /* Aksesori */
+  tokoAksesoriEl.innerHTML = "";
+  AKSESORI.forEach((item) => {
+    const dimiliki = state.aksesori[item.id];
+    const dipakai = state.dipakai[item.id];
+    const kartu = document.createElement("div");
+    kartu.className = "toko-kartu" + (!dimiliki && state.bintang < item.harga ? " kurang" : "");
+    kartu.innerHTML = `
+      <span class="toko-emoji" aria-hidden="true">${item.emoji}</span>
+      <span class="toko-nama">${item.nama}</span>
+      <span class="toko-harga">${dimiliki ? "Sudah dimiliki" : "⭐ " + item.harga}</span>
+    `;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-main" + (dimiliki ? (dipakai ? " btn-dipakai" : " btn-pakai") : "");
+    btn.textContent = dimiliki ? (dipakai ? "Dipakai ✓" : "Pakai") : "Beli";
+    btn.setAttribute("aria-label", dimiliki ? (dipakai ? `Lepas ${item.nama}` : `Pakai ${item.nama}`) : `Beli ${item.nama} dengan ${item.harga} bintang`);
+    btn.addEventListener("click", () => {
+      if (dimiliki) pakaiAksesori(item);
+      else beliAksesori(item);
+    });
+    kartu.appendChild(btn);
+    tokoAksesoriEl.appendChild(kartu);
+  });
 
-function tampilHalaman() {
-  const halaman = ceritaAktif.halaman[halamanAktif];
-  const terakhir = halamanAktif === ceritaAktif.halaman.length - 1;
-
-  storyName.textContent = ceritaAktif.judul;
-  storyEmoji.textContent = halaman.e;
-  storyTextEl.textContent = halaman.t;
-  storyPage.textContent = `Halaman ${halamanAktif + 1} dari ${ceritaAktif.halaman.length}`;
-  btnStoryNext.textContent = terakhir ? "Selesai 🎉" : "Lanjut ▶";
-
-  setTimeout(() => ucapkan(halaman.t, true), 300);
-}
-
-function mulaiCerita(index) {
-  ceritaAktif = CERITA[index];
-  halamanAktif = 0;
-  storyHint.hidden = true;
-  storyList.hidden = true;
-  storyReader.hidden = false;
-  tampilHalaman();
-  storyReader.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-
-function bukaDaftarCerita() {
-  ceritaAktif = null;
-  storyHint.hidden = false;
-  storyReader.hidden = true;
-  storyList.hidden = false;
-  gambarDaftarCerita();
-}
-
-btnStoryNext.addEventListener("click", () => {
-  if (!ceritaAktif) return;
-  if (halamanAktif < ceritaAktif.halaman.length - 1) {
-    halamanAktif += 1;
-    tampilHalaman();
+  /* Tas makanan */
+  tasMakananEl.innerHTML = "";
+  const isi = MAKANAN.filter((m) => (state.makanan[m.id] || 0) > 0);
+  if (!isi.length) {
+    const kosong = document.createElement("span");
+    kosong.className = "tas-kosong";
+    kosong.textContent = "Tas makanan masih kosong.";
+    tasMakananEl.appendChild(kosong);
   } else {
-    if (!ceritaDibaca.includes(ceritaAktif.judul)) {
-      ceritaDibaca.push(ceritaAktif.judul);
-      simpanan.tulis("paud_cerita", ceritaDibaca);
-    }
-    ucapkan("Cerita selesai. Terima kasih sudah membaca.", true);
-    bukaDaftarCerita();
+    isi.forEach((m) => {
+      const span = document.createElement("span");
+      span.className = "tas-item";
+      span.textContent = `${m.emoji} ${m.nama} × ${state.makanan[m.id]}`;
+      tasMakananEl.appendChild(span);
+    });
   }
+}
+
+function beliMakanan(item) {
+  if (state.bintang < item.harga) {
+    bunyiSalah();
+    pesan(`Bintang belum cukup. Butuh ${item.harga} bintang.`);
+    return;
+  }
+  state.bintang -= item.harga;
+  state.makanan[item.id] = (state.makanan[item.id] || 0) + 1;
+  simpanState();
+  bunyiBelanja();
+  gambarToko();
+  pesan(`${item.emoji} ${item.nama} masuk tas!`);
+}
+
+function beliAksesori(item) {
+  if (state.aksesori[item.id]) return;
+  if (state.bintang < item.harga) {
+    bunyiSalah();
+    pesan(`Bintang belum cukup. Butuh ${item.harga} bintang.`);
+    return;
+  }
+  state.bintang -= item.harga;
+  state.aksesori[item.id] = true;
+  state.dipakai[item.id] = true;
+  simpanState();
+  bunyiBelanja();
+  gambarToko();
+  pesan(`${item.emoji} ${item.nama} langsung dipakai!`);
+}
+
+function pakaiAksesori(item) {
+  state.dipakai[item.id] = !state.dipakai[item.id];
+  simpanState();
+  bunyiKlik();
+  gambarToko();
+  pesan(state.dipakai[item.id] ? `${item.emoji} ${item.nama} dipakai!` : `${item.nama} dilepas.`);
+}
+
+/* ==========================================================
+   Gerbang orang tua (soal matematika)
+   ========================================================== */
+const modalGate = document.getElementById("modalGate");
+const soalGate = document.getElementById("soalGate");
+const jawabGate = document.getElementById("jawabGate");
+const gateSalah = document.getElementById("gateSalah");
+let jawabanBenarGate = 0;
+
+function bukaGate() {
+  const a = 5 + Math.floor(Math.random() * 9);   // 5-13
+  const b = 3 + Math.floor(Math.random() * 9);   // 3-11
+  jawabanBenarGate = a + b;
+  soalGate.textContent = `${a} + ${b} = ?`;
+  jawabGate.value = "";
+  gateSalah.hidden = true;
+  modalGate.hidden = false;
+  setTimeout(() => jawabGate.focus(), 50);
+}
+
+function tutupGate() {
+  modalGate.hidden = true;
+}
+
+function cekGate() {
+  const nilai = Number(jawabGate.value);
+  if (jawabGate.value.trim() !== "" && nilai === jawabanBenarGate) {
+    bunyiCeria();
+    tutupGate();
+    pindahLayar("orangtua");
+  } else {
+    gateSalah.hidden = false;
+    const kotak = modalGate.querySelector(".modal-kotak");
+    kotak.classList.remove("salah");
+    void kotak.offsetWidth;
+    kotak.classList.add("salah");
+    jawabGate.value = "";
+    jawabGate.focus();
+    bunyiSalah();
+  }
+}
+
+document.getElementById("btnParentGate").addEventListener("click", bukaGate);
+document.getElementById("btnBatalGate").addEventListener("click", tutupGate);
+document.getElementById("btnCekGate").addEventListener("click", cekGate);
+jawabGate.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") cekGate();
+});
+modalGate.addEventListener("click", (e) => {
+  if (e.target === modalGate) tutupGate();
+});
+document.getElementById("btnTutupOrtu").addEventListener("click", () => pindahLayar("dashboard"));
+
+/* ==========================================================
+   Area Orang Tua
+   ========================================================== */
+const inputNama = document.getElementById("inputNama");
+const pilihAvatarEl = document.getElementById("pilihAvatar");
+const pilihHewanEl = document.getElementById("pilihHewan");
+const grafikEl = document.getElementById("grafik");
+const grafikInfo = document.getElementById("grafikInfo");
+const inputMisi = document.getElementById("inputMisi");
+const inputEmoji = document.getElementById("inputEmoji");
+const inputKategori = document.getElementById("inputKategori");
+const kelolaMisiEl = document.getElementById("kelolaMisi");
+const infoProgres = document.getElementById("infoProgres");
+let idMisiDiedit = null;
+
+function gambarAreaOrtu() {
+  inputNama.value = state.nama;
+
+  /* Avatar */
+  pilihAvatarEl.innerHTML = "";
+  AVATAR.forEach((a) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pilih-btn" + (state.avatar === a ? " active" : "");
+    b.textContent = a;
+    b.setAttribute("aria-label", `Pilih avatar ${a}`);
+    b.addEventListener("click", () => {
+      state.avatar = a;
+      simpanState();
+      bunyiKlik();
+      gambarAreaOrtu();
+    });
+    pilihAvatarEl.appendChild(b);
+  });
+
+  /* Hewan */
+  pilihHewanEl.innerHTML = "";
+  HEWAN.forEach((h) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pilih-btn" + (state.hewan === h.id ? " active" : "");
+    b.textContent = h.emoji;
+    b.title = h.nama;
+    b.setAttribute("aria-label", `Pilih hewan ${h.nama}`);
+    b.addEventListener("click", () => {
+      state.hewan = h.id;
+      simpanState();
+      lompatHewan("💖");
+      bunyiKlik();
+      gambarAreaOrtu();
+      pesan(`Hewan peliharaan sekarang ${h.nama}!`);
+    });
+    pilihHewanEl.appendChild(b);
+  });
+
+  gambarGrafik();
+  gambarKelolaMisi();
+
+  const totalSelesai = Object.values(state.riwayat).reduce((a, b) => a + Number(b || 0), 0);
+  infoProgres.textContent = `Total ${state.bintang} bintang, level ${Math.floor(state.bintang / BINTANG_PER_LEVEL) + 1}, dan ${totalSelesai} misi selesai sepanjang waktu.`;
+}
+
+document.getElementById("btnSimpanNama").addEventListener("click", () => {
+  const nama = inputNama.value.trim();
+  if (!nama) {
+    pesan("Nama belum diisi.");
+    return;
+  }
+  state.nama = nama.slice(0, 16);
+  simpanState();
+  bunyiKlik();
+  pesan("Nama sudah disimpan.");
 });
 
-btnStorySpeak.addEventListener("click", () => {
-  if (ceritaAktif) ucapkan(ceritaAktif.halaman[halamanAktif].t, true);
+/* ---------- Grafik batang 7 hari ---------- */
+const NAMA_HARI = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+
+function gambarGrafik() {
+  grafikEl.innerHTML = "";
+  const hariArr = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    hariArr.push({ kunci: tanggalKunci(d), label: NAMA_HARI[d.getDay()] });
+  }
+
+  const jumlahMisi = Math.max(1, state.misi.length);
+  let total = 0;
+  const batang = hariArr.map((h) => {
+    const jumlah = Number(state.riwayat[h.kunci] || 0);
+    total += jumlah;
+    return { ...h, jumlah };
+  });
+  const puncak = Math.max(jumlahMisi, ...batang.map((b) => b.jumlah), 1);
+
+  batang.forEach((b) => {
+    const kolom = document.createElement("div");
+    kolom.className = "grafik-kolom";
+
+    const angka = document.createElement("span");
+    angka.className = "grafik-angka";
+    angka.textContent = b.jumlah;
+
+    const isi = document.createElement("div");
+    isi.className = "grafik-batang";
+    isi.style.height = Math.max(6, (b.jumlah / puncak) * 100) + "%";
+    isi.title = `${b.kunci}: ${b.jumlah} misi`;
+
+    const label = document.createElement("span");
+    label.className = "grafik-hari";
+    label.textContent = b.label;
+
+    kolom.appendChild(angka);
+    kolom.appendChild(isi);
+    kolom.appendChild(label);
+    grafikEl.appendChild(kolom);
+  });
+
+  grafikInfo.textContent = `Dalam 7 hari terakhir anak menyelesaikan ${total} misi.`;
+}
+
+/* ---------- Kelola misi ---------- */
+const NAMA_KATEGORI = { pagi: "Pagi", siang: "Siang & Sore", malam: "Malam" };
+
+function gambarKelolaMisi() {
+  kelolaMisiEl.innerHTML = "";
+  if (!state.misi.length) {
+    const p = document.createElement("p");
+    p.className = "hint";
+    p.textContent = "Belum ada misi. Tambahkan lewat form di atas.";
+    kelolaMisiEl.appendChild(p);
+    return;
+  }
+
+  state.misi.forEach((m) => {
+    const baris = document.createElement("div");
+    baris.className = "kelola-item";
+
+    const emoji = document.createElement("span");
+    emoji.className = "misi-emoji";
+    emoji.setAttribute("aria-hidden", "true");
+    emoji.textContent = m.emoji || "⭐";
+
+    const teks = document.createElement("span");
+    teks.className = "kelola-teks";
+    teks.textContent = m.judul;
+
+    const kat = document.createElement("span");
+    kat.className = "kelola-kat";
+    kat.textContent = NAMA_KATEGORI[m.kategori] || "Pagi";
+
+    const btnEdit = document.createElement("button");
+    btnEdit.type = "button";
+    btnEdit.className = "btn-mini";
+    btnEdit.textContent = "✏️ Edit";
+    btnEdit.setAttribute("aria-label", `Edit misi ${m.judul}`);
+    btnEdit.addEventListener("click", () => mulaiEditMisi(m.id));
+
+    const btnHapus = document.createElement("button");
+    btnHapus.type = "button";
+    btnHapus.className = "btn-mini hapus";
+    btnHapus.textContent = "🗑️ Hapus";
+    btnHapus.setAttribute("aria-label", `Hapus misi ${m.judul}`);
+    btnHapus.addEventListener("click", () => hapusMisi(m.id));
+
+    baris.appendChild(emoji);
+    baris.appendChild(teks);
+    baris.appendChild(kat);
+    baris.appendChild(btnEdit);
+    baris.appendChild(btnHapus);
+    kelolaMisiEl.appendChild(baris);
+  });
+
+  const btnTambah = document.getElementById("btnTambahMisi");
+  btnTambah.textContent = idMisiDiedit ? "💾 Simpan Perubahan" : "➕ Tambah Misi";
+}
+
+function mulaiEditMisi(id) {
+  const m = state.misi.find((x) => x.id === id);
+  if (!m) return;
+  idMisiDiedit = id;
+  inputMisi.value = m.judul;
+  inputEmoji.value = m.emoji || "";
+  inputKategori.value = m.kategori;
+  gambarKelolaMisi();
+  inputMisi.focus();
+  inputMisi.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function hapusMisi(id) {
+  state.misi = state.misi.filter((m) => m.id !== id);
+  /* Bersihkan dari daftar selesai hari ini (bintang tidak dikembalikan) */
+  Object.keys(state.selesai).forEach((tgl) => {
+    state.selesai[tgl] = state.selesai[tgl].filter((x) => x !== id);
+  });
+  const hari = hariIni();
+  if (Array.isArray(state.selesai[hari])) state.riwayat[hari] = state.selesai[hari].length;
+  if (idMisiDiedit === id) {
+    idMisiDiedit = null;
+    inputMisi.value = "";
+    inputEmoji.value = "";
+  }
+  simpanState();
+  bunyiKlik();
+  gambarKelolaMisi();
+  pesan("Misi dihapus.");
+}
+
+document.getElementById("btnTambahMisi").addEventListener("click", () => {
+  const judul = inputMisi.value.trim();
+  if (!judul) {
+    pesan("Tulis nama misinya dulu, ya.");
+    inputMisi.focus();
+    return;
+  }
+  const emoji = inputEmoji.value.trim() || "⭐";
+  const kategori = inputKategori.value || "pagi";
+
+  if (idMisiDiedit) {
+    const m = state.misi.find((x) => x.id === idMisiDiedit);
+    if (m) {
+      m.judul = judul.slice(0, 60);
+      m.emoji = emoji;
+      m.kategori = kategori;
+    }
+    idMisiDiedit = null;
+    pesan("Misi sudah diperbarui.");
+  } else {
+    state.misi.push({
+      id: "m" + Date.now().toString(36) + Math.floor(Math.random() * 1000),
+      judul: judul.slice(0, 60),
+      emoji,
+      kategori
+    });
+    pesan("Misi baru ditambahkan.");
+  }
+
+  inputMisi.value = "";
+  inputEmoji.value = "";
+  simpanState();
+  bunyiCeria();
+  gambarKelolaMisi();
 });
 
-btnStoryClose.addEventListener("click", bukaDaftarCerita);
+/* ---------- Mulai ulang semua progres ---------- */
+document.getElementById("btnResetSemua").addEventListener("click", () => {
+  const yakin = window.confirm("Mulai ulang semua progres? Bintang, misi, dan hewan peliharaan akan kembali ke awal.");
+  if (!yakin) return;
+  state = dataBaru();
+  state.hari = hariIni();
+  simpanState();
+  bunyiKlik();
+  gambarAreaOrtu();
+  pesan("Semua progres sudah dimulai ulang.");
+});
 
 /* ==========================================================
-   Foto maskot (kucing dipakai bila foto tidak ada)
+   Navigasi dan mulai
    ========================================================== */
-const mascotPhoto = document.getElementById("mascotPhoto");
-const mascotFallback = document.getElementById("mascotFallback");
-
-function pakaiCadangan() {
-  if (mascotPhoto) mascotPhoto.hidden = true;
-  if (mascotFallback) mascotFallback.hidden = false;
-}
-
-if (mascotPhoto) {
-  mascotPhoto.addEventListener("load", () => {
-    mascotPhoto.hidden = false;
-    if (mascotFallback) mascotFallback.hidden = true;
+document.querySelectorAll("[data-go]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    bunyiKlik();
+    pindahLayar(btn.dataset.go);
   });
-  mascotPhoto.addEventListener("error", pakaiCadangan);
+});
 
-  /* Cek bila gambar sudah selesai dimuat sebelum skrip berjalan */
-  if (mascotPhoto.complete) {
-    if (mascotPhoto.naturalWidth > 0) {
-      if (mascotFallback) mascotFallback.hidden = true;
-    } else {
-      pakaiCadangan();
-    }
-  }
-}
-
-/* ==========================================================
-   Rekor kuis di halaman depan
-   ========================================================== */
-function tampilkanRekor() {
-  const el = document.getElementById("rekor");
-  if (!el) return;
-  const rekorMudah = Number(simpanan.baca("paud_rekor", 0)) || 0;
-  const rekorSulit = Number(simpanan.baca("paud_rekor_sulit", 0)) || 0;
-
-  const baris = [];
-  if (rekorMudah > 0) baris.push(`Rekor kuis: ${rekorMudah} dari ${JUMLAH_SOAL} ⭐`);
-  if (rekorSulit > 0) baris.push(`Rekor kuis sulit: ${rekorSulit} dari ${JUMLAH_SOAL_SULIT} 🔥`);
-
-  if (baris.length) {
-    el.hidden = false;
-    el.innerHTML = baris.map((b) => `<span>${b}</span>`).join("<br />");
-  } else {
-    el.hidden = true;
-  }
-}
-
-/* ==========================================================
-   Mulai: buka halaman utama
-   ========================================================== */
-tampilkanRekor();
-pindahLayar("home");
+cekHariBaru();
+gambarBeranda();

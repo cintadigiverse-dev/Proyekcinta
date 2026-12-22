@@ -3,159 +3,197 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Belajar Bahasa Indonesia - PAUD</title>
-  <meta name="description" content="Media pembelajaran Bahasa Indonesia untuk anak PAUD: mengenal huruf, suku kata, dan kuis bersuara." />
-  <link rel="stylesheet" href="style.css?v=11" />
+  <title>Petualangan Kebiasaan Baik</title>
+  <meta name="description" content="Aplikasi edukasi dan gamifikasi kebiasaan baik untuk anak usia 4-8 tahun." />
+  <meta name="theme-color" content="#fff6e0" />
+  <link rel="stylesheet" href="style.css?v=20" />
 </head>
 <body>
 
-  <div class="clouds" aria-hidden="true">
-    <span>☁️</span><span>☁️</span><span>☁️</span>
+  <div class="langit" aria-hidden="true">
+    <span>☁️</span><span>🌈</span><span>☁️</span>
   </div>
 
-  <!-- ============ HALAMAN UTAMA ============ -->
-  <main id="home" class="screen active" aria-label="Halaman utama">
-    <div class="home-wrap">
-      <div class="mascot">
-        <img class="mascot-photo" id="mascotPhoto" src="maskot-kucing.png?v=7" alt="Gambar kucing, maskot aplikasi" />
-        <span class="mascot-fallback" id="mascotFallback" aria-hidden="true" hidden>🐱</span>
+  <!-- ================= BERANDA ================= -->
+  <main id="dashboard" class="screen active" aria-label="Beranda anak">
+
+    <header class="dash-top">
+      <div class="profil">
+        <span class="avatar-bulat" id="avatarAnak" aria-hidden="true">🧒</span>
+        <div>
+          <p class="halo">Halo,</p>
+          <h1 id="namaAnak">Adik</h1>
+        </div>
       </div>
-      <h1 class="home-title">Ayo Belajar<br /><span>Bahasa Indonesia</span></h1>
-      <p class="home-sub">Untuk anak PAUD. Ketuk gambarnya, ya!</p>
-
-      <div class="menu">
-        <button class="menu-card card-huruf" data-go="huruf">
-          <span class="menu-icon" aria-hidden="true">🔤</span>
-          <span class="menu-label">Huruf</span>
-          <span class="menu-desc">A sampai Z</span>
-        </button>
-
-        <button class="menu-card card-suku" data-go="suku">
-          <span class="menu-icon" aria-hidden="true">🧩</span>
-          <span class="menu-label">Suku Kata</span>
-          <span class="menu-desc">ba - bi - bu</span>
-        </button>
-
-        <button class="menu-card card-kuis" data-go="kuis">
-          <span class="menu-icon" aria-hidden="true">⭐</span>
-          <span class="menu-label">Kuis</span>
-          <span class="menu-desc">Dengar dan pilih</span>
-        </button>
-
-        <button class="menu-card card-cerita" data-go="cerita">
-          <span class="menu-icon" aria-hidden="true">📖</span>
-          <span class="menu-label">Cerita</span>
-          <span class="menu-desc">Dongeng Indonesia</span>
-        </button>
-      </div>
-
-      <button class="sound-toggle" id="soundToggle" aria-pressed="true" title="Hidupkan atau matikan suara">
-        🔊 Suara: Nyala
-      </button>
-      <p class="rekor" id="rekor" hidden></p>
-    </div>
-  </main>
-
-  <!-- ============ HALAMAN HURUF ============ -->
-  <section id="huruf" class="screen" aria-label="Belajar huruf">
-    <header class="topbar">
-      <button class="btn-back" data-go="home" aria-label="Kembali ke halaman utama">🏠</button>
-      <h2 class="topbar-title">Kenali Huruf</h2>
-      <div class="progress-badge" id="letterProgress" title="Jumlah huruf yang sudah dibuka">0 / 26</div>
+      <button class="btn-orangtua" id="btnParentGate" type="button">👨‍👩‍👧 Orang Tua</button>
     </header>
 
-    <p class="hint">Ketuk huruf untuk mendengar bunyinya.</p>
+    <div class="stat-row">
+      <div class="stat kotak-bintang">
+        <span class="stat-ikon" aria-hidden="true">⭐</span>
+        <b id="jumlahBintang">0</b>
+        <small>Bintang</small>
+      </div>
+      <div class="stat kotak-level">
+        <span class="stat-ikon" aria-hidden="true">🏅</span>
+        <b id="levelAnak">1</b>
+        <small>Level</small>
+      </div>
+    </div>
 
-    <div class="letter-grid" id="letterGrid"></div>
+    <div class="level-wrap">
+      <div class="level-bar" role="progressbar" aria-label="Kemajuan level">
+        <div class="level-fill" id="levelFill"></div>
+      </div>
+      <p class="level-info" id="levelInfo">Kumpulkan 50 bintang untuk naik level</p>
+    </div>
 
-    <div class="letter-card" id="letterCard" hidden>
-      <div class="letter-big" id="letterBig">A</div>
-      <div class="letter-emoji" id="letterEmoji" aria-hidden="true">🍎</div>
-      <div class="letter-word" id="letterWord">Apel</div>
-      <button class="btn-speak" id="btnSpeakLetter">🔊 Dengarkan</button>
+    <div class="pet-card">
+      <div class="pet-stage" id="petStage" role="button" tabindex="0" aria-label="Hewan peliharaan. Ketuk untuk bermain.">
+        <div class="pet-emoji" id="petEmoji">🐱</div>
+        <span class="pet-aksesori acc-topi" id="accTopi" hidden>🎩</span>
+        <span class="pet-aksesori acc-kacamata" id="accKacamata" hidden>🕶️</span>
+        <span class="pet-aksesori acc-pita" id="accPita" hidden>🎀</span>
+        <span class="hati-terbang" id="hatiTerbang" aria-hidden="true"></span>
+      </div>
+
+      <p class="pet-nama" id="petNama">Kucing Ceria</p>
+
+      <div class="energi-wrap">
+        <p class="energi-label">💛 Kebahagiaan <span id="energiAngka">60%</span></p>
+        <div class="energi-bar" role="progressbar" aria-label="Kebahagiaan hewan peliharaan">
+          <div class="energi-fill" id="energiFill"></div>
+        </div>
+      </div>
+
+      <button class="btn-main" id="btnBeriMakan" type="button">🍎 Beri Makan</button>
+      <p class="pet-tip">Ketuk hewan peliharaanmu untuk bermain!</p>
+    </div>
+
+    <button class="btn-besar-lebar" data-go="misi" type="button">✅ Mulai Misi Hari Ini</button>
+
+    <p class="ringkas" id="ringkasHari">Hari ini: 0 dari 9 misi selesai</p>
+  </main>
+
+  <!-- ================= MISI ================= -->
+  <section id="misi" class="screen" aria-label="Daftar misi kebiasaan baik">
+    <header class="topbar">
+      <h2 class="topbar-title">Misi Kebiasaan Baik</h2>
+      <div class="badge-bintang">⭐ <span id="bintangMisi">0</span></div>
+    </header>
+
+    <p class="hint">Ketuk "Selesai" setelah kamu melakukannya. Kamu dapat 10 bintang!</p>
+
+    <div id="daftarMisi"></div>
+
+    <div class="misi-aksi">
+      <button class="btn-lembut" id="btnResetHarian" type="button">🔄 Reset Misi Harian</button>
     </div>
   </section>
 
-  <!-- ============ HALAMAN SUKU KATA ============ -->
-  <section id="suku" class="screen" aria-label="Belajar suku kata">
+  <!-- ================= TOKO ================= -->
+  <section id="toko" class="screen" aria-label="Toko hadiah dan perawatan hewan">
     <header class="topbar">
-      <button class="btn-back" data-go="home" aria-label="Kembali ke halaman utama">🏠</button>
-      <h2 class="topbar-title">Suku Kata</h2>
+      <h2 class="topbar-title">Toko Hadiah</h2>
+      <div class="badge-bintang">⭐ <span id="bintangToko">0</span></div>
+    </header>
+
+    <p class="hint">Tukarkan bintangmu dengan makanan dan aksesori lucu.</p>
+
+    <h3 class="section-title">🍎 Makanan</h3>
+    <div class="toko-grid" id="tokoMakanan"></div>
+
+    <h3 class="section-title">🎩 Aksesori</h3>
+    <div class="toko-grid" id="tokoAksesori"></div>
+
+    <h3 class="section-title">🧺 Tas Makananmu</h3>
+    <div class="tas-makanan" id="tasMakanan"></div>
+
+    <button class="btn-besar-lebar" data-go="dashboard" type="button">🏠 Kembali ke Beranda</button>
+  </section>
+
+  <!-- ================= AREA ORANG TUA ================= -->
+  <section id="orangtua" class="screen" aria-label="Area orang tua">
+    <header class="topbar">
+      <button class="btn-kembali" id="btnTutupOrtu" type="button" aria-label="Kembali ke beranda">🏠</button>
+      <h2 class="topbar-title">Area Orang Tua</h2>
       <div class="topbar-spacer"></div>
     </header>
 
-    <p class="hint">Ketuk suku kata. Lalu tirukan, ya!</p>
+    <div class="panel">
+      <h3 class="section-title">Profil Anak</h3>
+      <label class="label" for="inputNama">Nama panggilan</label>
+      <input class="input" id="inputNama" type="text" maxlength="16" placeholder="Contoh: Adik" />
+      <button class="btn-lembut" id="btnSimpanNama" type="button">Simpan Nama</button>
 
-    <div class="syllable-table" id="syllableTable"></div>
+      <p class="label">Pilih avatar</p>
+      <div class="pilih-baris" id="pilihAvatar"></div>
 
-    <h3 class="section-title">Baca Kata</h3>
-    <div class="word-grid" id="wordGrid"></div>
-  </section>
-
-  <!-- ============ HALAMAN KUIS ============ -->
-  <section id="kuis" class="screen" aria-label="Kuis">
-    <header class="topbar">
-      <button class="btn-back" data-go="home" aria-label="Kembali ke halaman utama">🏠</button>
-      <h2 class="topbar-title">Kuis</h2>
-      <div class="score" id="score">⭐ 0</div>
-    </header>
-
-    <div class="level-switch" id="levelSwitch" role="group" aria-label="Pilih tingkat kuis">
-      <button class="level-btn active" type="button" data-level="mudah" aria-pressed="true">🙂 Mudah</button>
-      <button class="level-btn" type="button" data-level="sulit" aria-pressed="false">🔥 Sulit</button>
+      <p class="label">Pilih hewan peliharaan</p>
+      <div class="pilih-baris" id="pilihHewan"></div>
     </div>
 
-    <div class="progress" aria-hidden="true">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
-    <p class="progress-text" id="progressText">Soal 1 dari 6</p>
-
-    <div class="quiz-wrap">
-      <p class="hint" id="quizInstruction">Dengarkan kata, lalu pilih gambarnya.</p>
-
-      <div class="soal-kata" id="soalKata" hidden></div>
-
-      <button class="btn-speak btn-big" id="btnReplay">🔊 Dengar Lagi</button>
-
-      <div class="quiz-options" id="quizOptions"></div>
-
-      <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+    <div class="panel">
+      <h3 class="section-title">Statistik 7 Hari Terakhir</h3>
+      <div class="grafik" id="grafik"></div>
+      <p class="grafik-info" id="grafikInfo"></p>
     </div>
 
-    <div class="quiz-result" id="quizResult" hidden>
-      <div class="result-emoji" aria-hidden="true">🎉</div>
-      <div class="result-stars" id="resultStars" aria-hidden="true">⭐⭐⭐⭐⭐</div>
-      <h3>Hebat sekali!</h3>
-      <p id="resultText">Kamu menjawab semua dengan benar.</p>
-      <button class="btn-main" id="btnAgain">Main Lagi</button>
-    </div>
-  </section>
+    <div class="panel">
+      <h3 class="section-title">Kelola Misi</h3>
+      <p class="hint">Tambahkan misi sesuai kebutuhan keluarga.</p>
 
-  <!-- ============ HALAMAN BUKU CERITA ============ -->
-  <section id="cerita" class="screen" aria-label="Buku cerita dongeng Indonesia">
-    <header class="topbar">
-      <button class="btn-back" data-go="home" aria-label="Kembali ke halaman utama">🏠</button>
-      <h2 class="topbar-title">Buku Cerita</h2>
-      <div class="progress-badge" id="storyCount" title="Jumlah cerita yang sudah dibaca">0 / 10</div>
-    </header>
-
-    <p class="hint" id="storyHint">Pilih cerita dongeng yang mau dibaca.</p>
-
-    <div class="story-list" id="storyList"></div>
-
-    <div class="story-reader" id="storyReader" hidden>
-      <p class="story-name" id="storyName">Kancil dan Buaya</p>
-      <div class="story-emoji" id="storyEmoji" aria-hidden="true">🦌</div>
-      <p class="story-text" id="storyText"></p>
-      <div class="story-actions">
-        <button class="btn-speak" id="btnStorySpeak">🔊 Dengar</button>
-        <button class="btn-main" id="btnStoryNext">Lanjut ▶</button>
+      <div class="form-misi">
+        <input class="input" id="inputMisi" type="text" maxlength="60" placeholder="Contoh: Minum air putih" />
+        <div class="form-baris">
+          <input class="input input-pendek" id="inputEmoji" type="text" maxlength="2" placeholder="🍎" />
+          <select class="input" id="inputKategori" aria-label="Kategori misi">
+            <option value="pagi">Pagi</option>
+            <option value="siang">Siang &amp; Sore</option>
+            <option value="malam">Malam</option>
+          </select>
+        </div>
+        <button class="btn-main" id="btnTambahMisi" type="button">➕ Tambah Misi</button>
       </div>
-      <p class="story-page" id="storyPage">Halaman 1 dari 5</p>
-      <button class="story-close" id="btnStoryClose">← Pilih cerita lain</button>
+
+      <div id="kelolaMisi"></div>
+    </div>
+
+    <div class="panel">
+      <h3 class="section-title">Progres</h3>
+      <p class="hint" id="infoProgres"></p>
+      <button class="btn-lembut" id="btnResetSemua" type="button">♻️ Mulai Ulang Semua Progres</button>
     </div>
   </section>
 
-  <script src="script.js?v=11"></script>
+  <!-- ================= NAVIGASI BAWAH ================= -->
+  <nav class="nav-bawah" aria-label="Menu utama">
+    <button class="nav-btn active" data-go="dashboard" type="button"><span>🏠</span>Beranda</button>
+    <button class="nav-btn" data-go="misi" type="button"><span>✅</span>Misi</button>
+    <button class="nav-btn" data-go="toko" type="button"><span>🛍️</span>Toko</button>
+  </nav>
+
+  <!-- ================= KONFETI ================= -->
+  <div class="konfeti-layar" id="konfetiLayar" aria-hidden="true"></div>
+
+  <!-- ================= PESAN SINGKAT ================= -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- ================= GERBANG ORANG TUA ================= -->
+  <div class="modal" id="modalGate" hidden>
+    <div class="modal-kotak">
+      <h3>Area untuk Orang Tua</h3>
+      <p>Jawab pertanyaan ini untuk membuka:</p>
+      <p class="soal-gate" id="soalGate">12 + 7 = ?</p>
+      <input class="input input-gate" id="jawabGate" type="number" inputmode="numeric" aria-label="Jawaban" />
+      <p class="gate-salah" id="gateSalah" hidden>Jawaban belum tepat. Coba lagi, ya.</p>
+      <div class="modal-aksi">
+        <button class="btn-lembut" id="btnBatalGate" type="button">Batal</button>
+        <button class="btn-main" id="btnCekGate" type="button">Buka</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=20"></script>
 </body>
 </html>
