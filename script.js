@@ -44,7 +44,15 @@ const GAYA_RAMBUT = [
   { id: "pendek", nama: "Pendek" },
   { id: "poni", nama: "Poni" },
   { id: "kuncir", nama: "Kuncir" },
-  { id: "ikal", nama: "Ikal" }
+  { id: "ikal", nama: "Ikal" },
+  { id: "belah", nama: "Belah" },
+  { id: "kepang", nama: "Kepang" },
+  { id: "sanggul", nama: "Sanggul" },
+  { id: "gondrong", nama: "Gondrong" },
+  { id: "jambul", nama: "Jambul" },
+  { id: "afro", nama: "Afro" },
+  { id: "kribo", nama: "Kribo" },
+  { id: "ekor-kuda", nama: "Ekor Kuda" }
 ];
 
 const WARNA_KULIT = [
@@ -99,23 +107,64 @@ function svgAvatar(pilihan) {
   const perempuan = a.bentuk !== "laki";
 
   let rambut = "";
+
+  /* Bagian rambut yang digambar di bawah kepala */
   if (a.rambut === "kuncir") {
     rambut +=
       `<circle cx="19" cy="58" r="8" fill="${a.rambutWarna}"/>` +
       `<circle cx="81" cy="58" r="8" fill="${a.rambutWarna}"/>` +
       `<circle cx="19" cy="49" r="3.2" fill="#ff7fa8"/>` +
       `<circle cx="81" cy="49" r="3.2" fill="#ff7fa8"/>`;
+  } else if (a.rambut === "ekor-kuda") {
+    rambut +=
+      `<path d="M69 30 Q86 44 84 66 Q83 76 75 78 Q81 62 72 40 Z" fill="${a.rambutWarna}"/>` +
+      `<circle cx="76" cy="36" r="3.4" fill="#ff7fa8"/>`;
+  } else if (a.rambut === "kepang") {
+    rambut +=
+      `<g fill="${a.rambutWarna}">` +
+      `<circle cx="21" cy="60" r="5.4"/><circle cx="19" cy="68" r="5"/><circle cx="18" cy="76" r="4.6"/>` +
+      `<circle cx="79" cy="60" r="5.4"/><circle cx="81" cy="68" r="5"/><circle cx="82" cy="76" r="4.6"/></g>` +
+      `<circle cx="18" cy="82" r="2.2" fill="#ff7fa8"/><circle cx="82" cy="82" r="2.2" fill="#ff7fa8"/>`;
+  } else if (a.rambut === "sanggul") {
+    rambut +=
+      `<circle cx="50" cy="13" r="9.5" fill="${a.rambutWarna}"/>` +
+      `<circle cx="50" cy="13" r="4" fill="${a.rambutWarna}" opacity="0.55"/>`;
+  } else if (a.rambut === "gondrong") {
+    rambut +=
+      `<g fill="${a.rambutWarna}">` +
+      `<path d="M25 34 Q14 66 18 92 Q25 95 33 92 Q25 66 29 44 Z"/>` +
+      `<path d="M75 34 Q86 66 82 92 Q75 95 67 92 Q75 66 71 44 Z"/></g>`;
   } else if (a.rambut === "ikal") {
     rambut +=
       `<g fill="${a.rambutWarna}">` +
       `<circle cx="33" cy="24" r="9"/><circle cx="50" cy="18" r="10"/><circle cx="67" cy="24" r="9"/>` +
       `<circle cx="25" cy="37" r="7.5"/><circle cx="75" cy="37" r="7.5"/></g>`;
+  } else if (a.rambut === "afro") {
+    rambut +=
+      `<g fill="${a.rambutWarna}">` +
+      `<circle cx="50" cy="28" r="20"/>` +
+      `<circle cx="28" cy="36" r="14"/><circle cx="72" cy="36" r="14"/>` +
+      `<circle cx="21" cy="52" r="9"/><circle cx="79" cy="52" r="9"/></g>`;
+  } else if (a.rambut === "kribo") {
+    rambut +=
+      `<g fill="${a.rambutWarna}">` +
+      `<circle cx="26" cy="30" r="8"/><circle cx="36" cy="22" r="8"/><circle cx="50" cy="20" r="8"/>` +
+      `<circle cx="64" cy="22" r="8"/><circle cx="74" cy="30" r="8"/>` +
+      `<circle cx="20" cy="42" r="7"/><circle cx="80" cy="42" r="7"/></g>`;
   }
 
   rambut += `<path d="M25 47 Q25 14 50 14 Q75 14 75 47 Q70 32 58 28.5 Q48 26 36 30.5 Q28 34 25 47 Z" fill="${a.rambutWarna}"/>`;
 
+  /* Bagian rambut yang digambar di atas kepala */
   if (a.rambut === "poni") {
     rambut += `<path d="M27 41 Q50 24 73 41 L73 33 Q50 17 27 33 Z" fill="${a.rambutWarna}"/>`;
+  } else if (a.rambut === "belah") {
+    rambut +=
+      `<path d="M26 46 Q26 19 50 14 Q72 15 75 32 Q64 21 50 26 Q38 30 30 42 Z" fill="${a.rambutWarna}"/>` +
+      `<path d="M27 40 Q18 52 21 66 Q25 62 27 50 Q29 44 31 42 Z" fill="${a.rambutWarna}"/>`;
+  } else if (a.rambut === "jambul") {
+    rambut +=
+      `<path d="M29 26 L33 7 L40 20 L48 3 L56 20 L63 7 L67 24 Z" fill="${a.rambutWarna}"/>`;
   }
 
   const buluMata = perempuan
