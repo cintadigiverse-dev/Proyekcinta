@@ -6,7 +6,7 @@
   <title>Petualangan Kebiasaan Baik</title>
   <meta name="description" content="Aplikasi edukasi dan gamifikasi kebiasaan baik untuk anak usia 4-8 tahun." />
   <meta name="theme-color" content="#fff6e0" />
-  <link rel="stylesheet" href="style.css?v=22" />
+  <link rel="stylesheet" href="style.css?v=23" />
 </head>
 <body>
 
@@ -19,7 +19,7 @@
 
     <header class="dash-top">
       <div class="profil">
-        <span class="avatar-bulat" id="avatarAnak" aria-hidden="true">🧒</span>
+        <span class="avatar-bulat" id="avatarAnak" aria-hidden="true"></span>
         <div>
           <p class="halo">Halo,</p>
           <h1 id="namaAnak">Adik</h1>
@@ -126,8 +126,26 @@
       <input class="input" id="inputNama" type="text" maxlength="16" placeholder="Contoh: Adik" />
       <button class="btn-lembut" id="btnSimpanNama" type="button">Simpan Nama</button>
 
-      <p class="label">Pilih avatar</p>
-      <div class="pilih-baris" id="pilihAvatar"></div>
+      <p class="label">Tampilan anak</p>
+      <div class="avatar-preview" id="avatarPreview" aria-label="Pratinjau tampilan anak"></div>
+
+      <p class="label">Bentuk anak</p>
+      <div class="pilih-baris" id="pilihBentuk"></div>
+
+      <p class="label">Bentuk rambut</p>
+      <div class="pilih-baris" id="pilihRambut"></div>
+
+      <p class="label">Warna kulit</p>
+      <div class="pilih-baris" id="pilihKulit"></div>
+
+      <p class="label">Warna rambut</p>
+      <div class="pilih-baris" id="pilihWarnaRambut"></div>
+
+      <p class="label">Warna mata</p>
+      <div class="pilih-baris" id="pilihMata"></div>
+
+      <p class="label">Warna baju</p>
+      <div class="pilih-baris" id="pilihBaju"></div>
 
       <p class="label">Pilih hewan peliharaan</p>
       <div class="pilih-baris" id="pilihHewan"></div>
@@ -194,6 +212,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=21"></script>
+  <script src="script.js?v=22"></script>
 </body>
 </html>

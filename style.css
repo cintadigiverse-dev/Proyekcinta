@@ -86,12 +86,22 @@ button, input, select { font-family: inherit; }
   width: 64px;
   height: 64px;
   border-radius: 50%;
+  overflow: hidden;
   background: var(--kuning);
   display: grid;
   place-items: center;
-  font-size: 2rem;
   box-shadow: 0 5px 0 var(--kuning-tua);
   flex: none;
+}
+.avatar-bulat svg, .avatar-preview svg { width: 100%; height: 100%; display: block; }
+.avatar-preview {
+  width: 130px;
+  height: 130px;
+  margin: 6px auto 4px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff3cf;
+  box-shadow: 0 6px 0 #ecd28f;
 }
 .halo { margin: 0; font-size: 0.85rem; color: var(--teks-lembut); font-weight: 700; }
 #namaAnak { margin: 0; font-size: 1.5rem; line-height: 1.1; word-break: break-word; }
@@ -473,6 +483,18 @@ button, input, select { font-family: inherit; }
   cursor: pointer;
 }
 .pilih-btn.active { border-color: var(--kuning-tua); background: #fff3cf; box-shadow: 0 4px 0 #ecd28f; }
+.pilih-btn.teks { width: auto; padding: 0 14px; height: 48px; font-size: 0.92rem; font-weight: 800; border-radius: 999px; }
+
+.warna-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 2px #ffe6a8;
+  cursor: pointer;
+  padding: 0;
+}
+.warna-btn.active { box-shadow: 0 0 0 4px var(--kuning-tua); transform: scale(1.06); }
 
 .form-misi { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
 .form-baris { display: flex; gap: 10px; }

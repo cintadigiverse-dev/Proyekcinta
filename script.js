@@ -34,7 +34,118 @@ const HEWAN = [
   { id: "panda", nama: "Panda Lucu", emoji: "🐼" }
 ];
 
-const AVATAR = ["🧒", "👧", "👦", "🧑‍🎓", "👶"];
+/* ---------- Pilihan tampilan anak (avatar SVG) ---------- */
+const BENTUK_ANAK = [
+  { id: "perempuan", nama: "Anak Perempuan" },
+  { id: "laki", nama: "Anak Laki-laki" }
+];
+
+const GAYA_RAMBUT = [
+  { id: "pendek", nama: "Pendek" },
+  { id: "poni", nama: "Poni" },
+  { id: "kuncir", nama: "Kuncir" },
+  { id: "ikal", nama: "Ikal" }
+];
+
+const WARNA_KULIT = [
+  { id: "#ffe3c8", nama: "Kulit cerah" },
+  { id: "#f7c9a3", nama: "Kulit langsat" },
+  { id: "#e8b07b", nama: "Kulit sawo" },
+  { id: "#c98a55", nama: "Kulit cokelat" },
+  { id: "#9a6239", nama: "Kulit cokelat tua" }
+];
+
+const WARNA_RAMBUT = [
+  { id: "#2b231d", nama: "Rambut hitam" },
+  { id: "#5b3a20", nama: "Rambut cokelat" },
+  { id: "#d9a441", nama: "Rambut pirang" },
+  { id: "#e8742c", nama: "Rambut oranye" },
+  { id: "#8e5bd6", nama: "Rambut ungu" },
+  { id: "#ff7fa8", nama: "Rambut pink" }
+];
+
+const WARNA_MATA = [
+  { id: "#4a2c16", nama: "Mata cokelat" },
+  { id: "#1b1b1b", nama: "Mata hitam" },
+  { id: "#2f7fd6", nama: "Mata biru" },
+  { id: "#2e9e5b", nama: "Mata hijau" },
+  { id: "#8a4fd8", nama: "Mata ungu" },
+  { id: "#d64b7a", nama: "Mata pink" }
+];
+
+const WARNA_BAJU = [
+  { id: "#ff8fa3", nama: "Baju pink" },
+  { id: "#ffd166", nama: "Baju kuning" },
+  { id: "#7bdcb5", nama: "Baju hijau" },
+  { id: "#8ecbff", nama: "Baju biru" },
+  { id: "#c5b3ff", nama: "Baju ungu" },
+  { id: "#ff9f68", nama: "Baju oranye" }
+];
+
+function avatarBawaan() {
+  return {
+    bentuk: "perempuan",
+    rambut: "kuncir",
+    kulit: "#f7c9a3",
+    rambutWarna: "#2b231d",
+    mata: "#4a2c16",
+    baju: "#ff8fa3"
+  };
+}
+
+/* Gambar anak dari potongan SVG supaya warna bisa diubah */
+function svgAvatar(pilihan) {
+  const a = { ...avatarBawaan(), ...(pilihan || {}) };
+  const perempuan = a.bentuk !== "laki";
+
+  let rambut = "";
+  if (a.rambut === "kuncir") {
+    rambut +=
+      `<circle cx="19" cy="58" r="8" fill="${a.rambutWarna}"/>` +
+      `<circle cx="81" cy="58" r="8" fill="${a.rambutWarna}"/>` +
+      `<circle cx="19" cy="49" r="3.2" fill="#ff7fa8"/>` +
+      `<circle cx="81" cy="49" r="3.2" fill="#ff7fa8"/>`;
+  } else if (a.rambut === "ikal") {
+    rambut +=
+      `<g fill="${a.rambutWarna}">` +
+      `<circle cx="33" cy="24" r="9"/><circle cx="50" cy="18" r="10"/><circle cx="67" cy="24" r="9"/>` +
+      `<circle cx="25" cy="37" r="7.5"/><circle cx="75" cy="37" r="7.5"/></g>`;
+  }
+
+  rambut += `<path d="M25 47 Q25 14 50 14 Q75 14 75 47 Q70 32 58 28.5 Q48 26 36 30.5 Q28 34 25 47 Z" fill="${a.rambutWarna}"/>`;
+
+  if (a.rambut === "poni") {
+    rambut += `<path d="M27 41 Q50 24 73 41 L73 33 Q50 17 27 33 Z" fill="${a.rambutWarna}"/>`;
+  }
+
+  const buluMata = perempuan
+    ? `<path d="M36 42.5 L33.5 40.5 M45 41.5 L45 38.5 M64 42.5 L66.5 40.5 M55 41.5 L55 38.5" stroke="${a.rambutWarna}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`
+    : "";
+
+  return (
+    `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tampilan anak">` +
+    `<circle cx="50" cy="50" r="50" fill="#fff3cf"/>` +
+    `<path d="M18 100 Q22 76 50 74 Q78 76 82 100 Z" fill="${a.baju}"/>` +
+    `<rect x="44" y="62" width="12" height="16" rx="5" fill="${a.kulit}"/>` +
+    `<circle cx="27" cy="50" r="4.5" fill="${a.kulit}"/>` +
+    `<circle cx="73" cy="50" r="4.5" fill="${a.kulit}"/>` +
+    `<ellipse cx="50" cy="45" rx="22.5" ry="23" fill="${a.kulit}"/>` +
+    `<circle cx="34" cy="56" r="3.4" fill="#ff9fb2" opacity="0.45"/>` +
+    `<circle cx="66" cy="56" r="3.4" fill="#ff9fb2" opacity="0.45"/>` +
+    `<ellipse cx="40.5" cy="48" rx="5" ry="5.4" fill="#ffffff"/>` +
+    `<ellipse cx="59.5" cy="48" rx="5" ry="5.4" fill="#ffffff"/>` +
+    `<circle cx="40.8" cy="48.4" r="3" fill="${a.mata}"/>` +
+    `<circle cx="59.2" cy="48.4" r="3" fill="${a.mata}"/>` +
+    `<circle cx="39.8" cy="47.2" r="1.1" fill="#ffffff"/>` +
+    `<circle cx="58.2" cy="47.2" r="1.1" fill="#ffffff"/>` +
+    `<path d="M35 40.5 Q40.5 37.5 46 39.5" stroke="${a.rambutWarna}" stroke-width="1.7" fill="none" stroke-linecap="round"/>` +
+    `<path d="M54 39.5 Q59.5 37.5 65 40.5" stroke="${a.rambutWarna}" stroke-width="1.7" fill="none" stroke-linecap="round"/>` +
+    buluMata +
+    `<path d="M44.5 58.5 Q50 63.5 55.5 58.5" stroke="#b3453f" stroke-width="2.2" fill="none" stroke-linecap="round"/>` +
+    rambut +
+    `</svg>`
+  );
+}
 
 const MAKANAN = [
   { id: "apel", nama: "Apel", emoji: "🍎", harga: 20, energi: 10 },
@@ -80,7 +191,7 @@ function dataBaru() {
   return {
     versi: 1,
     nama: "Adik",
-    avatar: "🧒",
+    avatar: avatarBawaan(),
     hewan: "kucing",
     bintang: 0,
     energi: 60,
@@ -109,6 +220,9 @@ function muatState() {
     if (!Array.isArray(gabung.misi)) gabung.misi = dasar.misi;
     if (!gabung.selesai || typeof gabung.selesai !== "object") gabung.selesai = {};
     if (!gabung.riwayat || typeof gabung.riwayat !== "object") gabung.riwayat = {};
+    /* Data lama memakai emoji. Ganti dengan avatar SVG bawaan. */
+    if (typeof gabung.avatar === "string") gabung.avatar = avatarBawaan();
+    gabung.avatar = { ...avatarBawaan(), ...gabung.avatar };
     return gabung;
   } catch (e) {
     return dataBaru();
@@ -280,7 +394,7 @@ function infoHewan(id) {
 function gambarBeranda() {
   cekHariBaru();
 
-  avatarAnak.textContent = state.avatar;
+  avatarAnak.innerHTML = svgAvatar(state.avatar);
   namaAnak.textContent = state.nama;
 
   const total = state.bintang;
@@ -646,7 +760,13 @@ document.getElementById("btnTutupOrtu").addEventListener("click", () => pindahLa
    Area Orang Tua
    ========================================================== */
 const inputNama = document.getElementById("inputNama");
-const pilihAvatarEl = document.getElementById("pilihAvatar");
+const avatarPreview = document.getElementById("avatarPreview");
+const pilihBentukEl = document.getElementById("pilihBentuk");
+const pilihRambutEl = document.getElementById("pilihRambut");
+const pilihKulitEl = document.getElementById("pilihKulit");
+const pilihWarnaRambutEl = document.getElementById("pilihWarnaRambut");
+const pilihMataEl = document.getElementById("pilihMata");
+const pilihBajuEl = document.getElementById("pilihBaju");
 const pilihHewanEl = document.getElementById("pilihHewan");
 const grafikEl = document.getElementById("grafik");
 const grafikInfo = document.getElementById("grafikInfo");
@@ -657,25 +777,43 @@ const kelolaMisiEl = document.getElementById("kelolaMisi");
 const infoProgres = document.getElementById("infoProgres");
 let idMisiDiedit = null;
 
+/* ---------- Pilihan tampilan anak ---------- */
+function isiPilihan(wadah, daftar, kunci, pakaiWarna) {
+  if (!wadah) return;
+  wadah.innerHTML = "";
+  daftar.forEach((item) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = (pakaiWarna ? "warna-btn" : "pilih-btn teks") + (state.avatar[kunci] === item.id ? " active" : "");
+    b.title = item.nama;
+    b.setAttribute("aria-label", item.nama);
+    if (pakaiWarna) b.style.background = item.id;
+    else b.textContent = item.nama;
+    b.addEventListener("click", () => {
+      state.avatar[kunci] = item.id;
+      simpanState();
+      bunyiKlik();
+      gambarPilihanAvatar();
+    });
+    wadah.appendChild(b);
+  });
+}
+
+function gambarPilihanAvatar() {
+  if (avatarPreview) avatarPreview.innerHTML = svgAvatar(state.avatar);
+  isiPilihan(pilihBentukEl, BENTUK_ANAK, "bentuk", false);
+  isiPilihan(pilihRambutEl, GAYA_RAMBUT, "rambut", false);
+  isiPilihan(pilihKulitEl, WARNA_KULIT, "kulit", true);
+  isiPilihan(pilihWarnaRambutEl, WARNA_RAMBUT, "rambutWarna", true);
+  isiPilihan(pilihMataEl, WARNA_MATA, "mata", true);
+  isiPilihan(pilihBajuEl, WARNA_BAJU, "baju", true);
+}
+
 function gambarAreaOrtu() {
   inputNama.value = state.nama;
 
-  /* Avatar */
-  pilihAvatarEl.innerHTML = "";
-  AVATAR.forEach((a) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "pilih-btn" + (state.avatar === a ? " active" : "");
-    b.textContent = a;
-    b.setAttribute("aria-label", `Pilih avatar ${a}`);
-    b.addEventListener("click", () => {
-      state.avatar = a;
-      simpanState();
-      bunyiKlik();
-      gambarAreaOrtu();
-    });
-    pilihAvatarEl.appendChild(b);
-  });
+  /* Tampilan anak */
+  gambarPilihanAvatar();
 
   /* Hewan */
   pilihHewanEl.innerHTML = "";
