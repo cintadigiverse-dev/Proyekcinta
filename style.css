@@ -519,6 +519,7 @@ button, input, select { font-family: inherit; }
 .gambar.sedang { width: 64px; height: 64px; }
 .gambar.besar { width: 120px; height: 120px; margin: 0 auto; }
 .kuis-gambar { font-size: 3.2rem; line-height: 1; }
+.kuis-kata { font-size: 1.7rem; font-weight: 800; letter-spacing: 0.18em; color: #2a5d8f; }
 .kuis-kosong { color: var(--teks-lembut); font-weight: 700; }
 .kuis-pilihan {
   display: grid;

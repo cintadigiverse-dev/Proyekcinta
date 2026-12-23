@@ -1497,7 +1497,7 @@ function buatKuis({ idSoal, idPilihan, idInfo, idTombol, idTingkat, buatSoal, te
         pesan("Tekan Stop dulu, lalu ganti tingkat.");
         return;
       }
-      tingkat = b.dataset.tingkat === "sulit" ? "sulit" : "mudah";
+      tingkat = b.dataset.tingkat || "mudah";
       tombolTingkat.forEach((x) => x.classList.toggle("aktif", x === b));
       bunyiKlik();
       tampilAwal();
@@ -1522,27 +1522,55 @@ function buatKuis({ idSoal, idPilihan, idInfo, idTombol, idTingkat, buatSoal, te
   tampilAwal();
 }
 
-/* Hitung Cepat: hitung jumlah gambar lalu pilih angkanya */
+/* Hitung Cepat: hitung gambar, tambah, atau kurang */
 const ID_HITUNG = ["apel", "pisang", "bola", "bunga", "kue", "mobil", "bintang", "ikan", "katak", "balon"];
 
-function soalHitung(tingkat) {
-  const sulit = tingkat === "sulit";
-  const id = ID_HITUNG[Math.floor(Math.random() * ID_HITUNG.length)];
-  const nama = GAMBAR[id].nama;
-  const jumlah = sulit ? 8 + Math.floor(Math.random() * 13) : 1 + Math.floor(Math.random() * 10);
-  const maks = sulit ? 20 : 10;
-
+/* Angka pilihan di dekat jawaban supaya harus dihitung, bukan ditebak */
+function angkaPilihan(jawaban, maks, butuh) {
   const lain = [];
-  for (let n = 1; n <= maks; n++) if (n !== jumlah) lain.push(n);
-  lain.sort((a, b) => Math.abs(a - jumlah) - Math.abs(b - jumlah) || a - b);
-  const angka = kocok([jumlah, ...(sulit ? lain.slice(0, 5) : kocok(lain).slice(0, 3))]);
+  for (let n = Math.max(1, jawaban - 6); n <= Math.min(maks, jawaban + 6); n++) {
+    if (n !== jawaban) lain.push(n);
+  }
+  return kocok([jawaban, ...kocok(lain).slice(0, butuh - 1)]);
+}
 
-  const deret = Array.from({ length: jumlah }, () => gambar(id, "kecil")).join("");
+function soalHitung(tingkat) {
+  if (tingkat === "mudah") {
+    const id = ID_HITUNG[Math.floor(Math.random() * ID_HITUNG.length)];
+    const nama = GAMBAR[id].nama;
+    const jumlah = 4 + Math.floor(Math.random() * 17);
+    const deret = Array.from({ length: jumlah }, () => gambar(id, "kecil")).join("");
+    return {
+      soal:
+        `<span class="kuis-tanya">Ada berapa ${nama.toLowerCase()}?</span>` +
+        `<span class="kuis-deret">${deret}</span>`,
+      pilihan: angkaPilihan(jumlah, 20, 4).map((n) => ({ tampil: String(n), benar: n === jumlah, label: `Jawaban ${n}` }))
+    };
+  }
+
+  const sulit = tingkat === "sulit";
+  const maks = sulit ? 50 : 20;
+  let a;
+  let b;
+  let jawaban;
+  let op;
+
+  if (sulit && Math.random() < 0.5) {
+    a = 25 + Math.floor(Math.random() * 26);
+    b = 6 + Math.floor(Math.random() * (a - 12));
+    jawaban = a - b;
+    op = "−";
+  } else {
+    const batasA = Math.floor(maks / 2) + 1;
+    a = 6 + Math.floor(Math.random() * batasA);
+    b = 2 + Math.floor(Math.random() * Math.max(1, maks - a - 2));
+    jawaban = a + b;
+    op = "+";
+  }
+
   return {
-    soal:
-      `<span class="kuis-tanya">Ada berapa ${nama.toLowerCase()}?</span>` +
-      `<span class="kuis-deret">${deret}</span>`,
-    pilihan: angka.map((n) => ({ tampil: String(n), benar: n === jumlah, label: `Jawaban ${n}` }))
+    soal: `<span class="kuis-tanya">${a} ${op} ${b} = ?</span>`,
+    pilihan: angkaPilihan(jawaban, maks, sulit ? 6 : 4).map((n) => ({ tampil: String(n), benar: n === jawaban, label: `Jawaban ${n}` }))
   };
 }
 
@@ -1573,15 +1601,33 @@ function soalHuruf(tingkat) {
   const sulit = tingkat === "sulit";
   const item = HURUF_ITEM[Math.floor(Math.random() * HURUF_ITEM.length)];
   const nama = GAMBAR[item.id].nama;
+
+  /* Tingkat sulit: lengkapi kata yang hurufnya kosong */
+  if (sulit) {
+    const kata = nama.toUpperCase().replace(/[^A-Z]/g, "");
+    const posisi = Math.floor(Math.random() * kata.length);
+    const benarHuruf = kata[posisi];
+    const tampilKata = kata.slice(0, posisi) + "_" + kata.slice(posisi + 1);
+    const semua = [benarHuruf];
+    const cadangan = kocok(SEMUA_HURUF.filter((h) => h !== benarHuruf));
+    for (let i = 0; i < 5; i++) semua.push(cadangan[i]);
+    return {
+      soal:
+        `<span class="kuis-tanya">Lengkapi kata ini:</span>` +
+        `<span class="kuis-gambar">${gambar(item.id, "besar")}</span>` +
+        `<span class="kuis-kata">${tampilKata}</span>`,
+      pilihan: kocok(semua).map((h) => ({ tampil: h, benar: h === benarHuruf, label: `Huruf ${h}` }))
+    };
+  }
+
   const pilihan = [item.huruf];
   const cadangan = kocok(SEMUA_HURUF.filter((h) => h !== item.huruf));
-  const butuh = sulit ? 5 : 3;
-  for (let i = 0; i < butuh; i++) pilihan.push(cadangan[i]);
+  for (let i = 0; i < 3; i++) pilihan.push(cadangan[i]);
   return {
     soal:
       `<span class="kuis-tanya">Huruf pertama dari gambar ini?</span>` +
       `<span class="kuis-gambar">${gambar(item.id, "besar")}</span>` +
-      (sulit ? "" : `<span class="kuis-tanya">${nama}</span>`),
+      `<span class="kuis-tanya">${nama}</span>`,
     pilihan: kocok(pilihan).map((h) => ({ tampil: h, benar: h === item.huruf, label: `Huruf ${h}` }))
   };
 }
