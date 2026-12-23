@@ -496,6 +496,47 @@ button, input, select { font-family: inherit; }
 .kartu.buka { background: linear-gradient(180deg, #fffdf6, #fff3cf); color: var(--teks); box-shadow: 0 5px 0 #ecd28f; }
 .kartu.cocok { background: linear-gradient(180deg, #f0fff8, #dcf7ea); color: var(--teks); box-shadow: 0 5px 0 #a9e3ca; }
 
+/* ---------- Game kuis ---------- */
+.kuis-soal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: #fffaf0;
+  border-radius: 20px;
+  padding: 16px 12px;
+  margin-top: 12px;
+  min-height: 96px;
+  justify-content: center;
+  text-align: center;
+}
+.kuis-tanya { font-weight: 800; font-size: 1.1rem; color: var(--teks); }
+.kuis-deret { font-size: 2rem; line-height: 1.4; letter-spacing: 4px; }
+.kuis-gambar { font-size: 3.2rem; line-height: 1; }
+.kuis-kosong { color: var(--teks-lembut); font-weight: 700; }
+.kuis-pilihan {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.kuis-pil {
+  min-height: 64px;
+  border: none;
+  border-radius: 18px;
+  font-size: 1.6rem;
+  font-weight: 800;
+  background: #eef6ff;
+  color: #2a5d8f;
+  box-shadow: 0 5px 0 #bcd9f5;
+  cursor: pointer;
+}
+.kuis-pil:active { transform: translateY(2px); box-shadow: none; }
+.kuis-pil.benar { background: var(--hijau); color: #0e3d2d; box-shadow: 0 5px 0 var(--hijau-tua); }
+.kuis-pil.salah { background: #ffd6de; color: #a3304a; box-shadow: 0 5px 0 #f0b3c0; }
+.kuis-pil:disabled { cursor: default; opacity: 0.95; }
+.kuis-pilihan-gambar .kuis-pil { font-size: 2.2rem; }
+
 /* ---------- Modal & gerbang orang tua ---------- */
 .modal {
   position: fixed;

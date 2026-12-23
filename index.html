@@ -6,7 +6,7 @@
   <title>Petualangan Kebiasaan Baik</title>
   <meta name="description" content="Aplikasi edukasi dan gamifikasi kebiasaan baik untuk anak usia 4-8 tahun." />
   <meta name="theme-color" content="#fff6e0" />
-  <link rel="stylesheet" href="style.css?v=23" />
+  <link rel="stylesheet" href="style.css?v=24" />
 </head>
 <body>
 
@@ -152,6 +152,39 @@
         <button class="btn-lembut" id="btnUlangKartu" type="button">🔄 Kartu Baru</button>
       </div>
     </div>
+
+    <div class="game-kartu">
+      <h3 class="section-title">🧮 Hitung Cepat</h3>
+      <p class="hint">Hitung gambarnya, lalu ketuk angka yang benar. Ada 8 soal.</p>
+      <div class="kuis-soal" id="soalHitung"></div>
+      <div class="kuis-pilihan" id="pilihHitung"></div>
+      <div class="game-baris">
+        <span class="game-info" id="infoHitung">Benar: 0 dari 8</span>
+        <button class="btn-main" id="tombolHitung" type="button">▶️ Mulai</button>
+      </div>
+    </div>
+
+    <div class="game-kartu">
+      <h3 class="section-title">🔤 Tebak Huruf</h3>
+      <p class="hint">Ketuk huruf pertama dari nama gambar itu. Ada 8 soal.</p>
+      <div class="kuis-soal" id="soalHuruf"></div>
+      <div class="kuis-pilihan" id="pilihHuruf"></div>
+      <div class="game-baris">
+        <span class="game-info" id="infoHuruf">Benar: 0 dari 8</span>
+        <button class="btn-main" id="tombolHuruf" type="button">▶️ Mulai</button>
+      </div>
+    </div>
+
+    <div class="game-kartu">
+      <h3 class="section-title">🎨 Cari Warna</h3>
+      <p class="hint">Ketuk benda yang warnanya sesuai permintaan. Ada 8 soal.</p>
+      <div class="kuis-soal" id="soalWarna"></div>
+      <div class="kuis-pilihan kuis-pilihan-gambar" id="pilihWarna"></div>
+      <div class="game-baris">
+        <span class="game-info" id="infoWarna">Benar: 0 dari 8</span>
+        <button class="btn-main" id="tombolWarna" type="button">▶️ Mulai</button>
+      </div>
+    </div>
   </section>
 
   <!-- ================= AREA ORANG TUA ================= -->
@@ -255,6 +288,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=26"></script>
+  <script src="script.js?v=27"></script>
 </body>
 </html>

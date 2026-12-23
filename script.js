@@ -1386,6 +1386,206 @@ document.getElementById("btnUlangKartu").addEventListener("click", () => {
   pesan("Kartu baru siap!");
 });
 
+/* ---------- Mesin kuis (dipakai Hitung Cepat, Tebak Huruf, Cari Warna) ---------- */
+const TOTAL_SOAL = 8;
+
+function buatKuis({ idSoal, idPilihan, idInfo, idTombol, buatSoal, teksAwal }) {
+  const wadahSoal = document.getElementById(idSoal);
+  const wadahPilihan = document.getElementById(idPilihan);
+  const infoEl = document.getElementById(idInfo);
+  const tombol = document.getElementById(idTombol);
+  let nomor = 0;
+  let benar = 0;
+  let jalan = false;
+  let kunci = false;
+  let jeda = null;
+
+  function tampilAwal() {
+    wadahSoal.innerHTML = `<span class="kuis-kosong">${teksAwal}</span>`;
+    wadahPilihan.innerHTML = "";
+    infoEl.textContent = `Benar: 0 dari ${TOTAL_SOAL}`;
+  }
+
+  function akhiri(tanpaHadiah) {
+    jalan = false;
+    kunci = false;
+    clearTimeout(jeda);
+    jeda = null;
+    tombol.textContent = "▶️ Main Lagi";
+    if (tanpaHadiah) {
+      pesan("Permainan dihentikan.");
+      return;
+    }
+    const dapat = beriBintangGame(benar);
+    if (benar > 0) pesanHadiahGame(`Kamu benar ${benar} soal.`, dapat, "");
+    else pesan("Belum ada jawaban benar. Coba lagi, ya!");
+  }
+
+  function soalBerikut() {
+    if (!jalan) return;
+    if (nomor >= TOTAL_SOAL) {
+      akhiri(false);
+      return;
+    }
+    nomor += 1;
+    kunci = false;
+    const s = buatSoal();
+    wadahSoal.innerHTML = s.soal;
+    wadahPilihan.innerHTML = "";
+    s.pilihan.forEach((p) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "kuis-pil";
+      b.innerHTML = p.tampil;
+      b.dataset.benar = p.benar ? "1" : "0";
+      b.setAttribute("aria-label", p.label || String(p.tampil));
+      b.addEventListener("click", () => jawab(b));
+      wadahPilihan.appendChild(b);
+    });
+  }
+
+  function jawab(pil) {
+    if (!jalan || kunci) return;
+    kunci = true;
+    const tepat = pil.dataset.benar === "1";
+    if (tepat) {
+      benar += 1;
+      pil.classList.add("benar");
+      bunyiCeria();
+    } else {
+      pil.classList.add("salah");
+      bunyiSalah();
+    }
+    [...wadahPilihan.children].forEach((b) => {
+      b.disabled = true;
+      if (b.dataset.benar === "1") b.classList.add("benar");
+    });
+    infoEl.textContent = `Benar: ${benar} dari ${TOTAL_SOAL}`;
+    jeda = setTimeout(soalBerikut, tepat ? 750 : 1300);
+  }
+
+  tombol.addEventListener("click", () => {
+    if (jalan) {
+      akhiri(true);
+      tampilAwal();
+      return;
+    }
+    jalan = true;
+    nomor = 0;
+    benar = 0;
+    kunci = false;
+    tombol.textContent = "⏸ Stop";
+    infoEl.textContent = `Benar: 0 dari ${TOTAL_SOAL}`;
+    soalBerikut();
+  });
+
+  tampilAwal();
+}
+
+/* Hitung Cepat: hitung jumlah gambar lalu pilih angkanya */
+const EMOJI_HITUNG = ["🍎", "🍌", "⚽", "🐤", "🌸", "🍪", "🚗", "⭐"];
+
+function soalHitung() {
+  const emoji = EMOJI_HITUNG[Math.floor(Math.random() * EMOJI_HITUNG.length)];
+  const jumlah = 1 + Math.floor(Math.random() * 10);
+  const angka = [jumlah];
+  while (angka.length < 4) {
+    const calon = 1 + Math.floor(Math.random() * 10);
+    if (!angka.includes(calon)) angka.push(calon);
+  }
+  return {
+    soal:
+      `<span class="kuis-tanya">Ada berapa ${emoji}?</span>` +
+      `<span class="kuis-deret">${emoji.repeat(jumlah)}</span>`,
+    pilihan: kocok(angka).map((n) => ({ tampil: String(n), benar: n === jumlah, label: `Jawaban ${n}` }))
+  };
+}
+
+/* Tebak Huruf: huruf pertama dari nama gambar */
+const HURUF_ITEM = [
+  { emoji: "🍎", nama: "Apel", huruf: "A" },
+  { emoji: "🍌", nama: "Pisang", huruf: "P" },
+  { emoji: "🐱", nama: "Kucing", huruf: "K" },
+  { emoji: "🐶", nama: "Anjing", huruf: "A" },
+  { emoji: "🐘", nama: "Gajah", huruf: "G" },
+  { emoji: "🍇", nama: "Anggur", huruf: "A" },
+  { emoji: "🏠", nama: "Rumah", huruf: "R" },
+  { emoji: "🚗", nama: "Mobil", huruf: "M" },
+  { emoji: "🐟", nama: "Ikan", huruf: "I" },
+  { emoji: "🌞", nama: "Matahari", huruf: "M" },
+  { emoji: "⚽", nama: "Bola", huruf: "B" },
+  { emoji: "🍉", nama: "Semangka", huruf: "S" },
+  { emoji: "🐸", nama: "Katak", huruf: "K" }
+];
+const SEMUA_HURUF = "ABCDEFGHIJKLMNOPRSTUWY".split("");
+
+function soalHuruf() {
+  const item = HURUF_ITEM[Math.floor(Math.random() * HURUF_ITEM.length)];
+  const pilihan = [item.huruf];
+  const cadangan = kocok(SEMUA_HURUF.filter((h) => h !== item.huruf));
+  for (let i = 0; i < 3; i++) pilihan.push(cadangan[i]);
+  return {
+    soal:
+      `<span class="kuis-tanya">Huruf pertama dari nama gambar ini?</span>` +
+      `<span class="kuis-gambar">${item.emoji}</span>` +
+      `<span class="kuis-tanya">${item.nama}</span>`,
+    pilihan: kocok(pilihan).map((h) => ({ tampil: h, benar: h === item.huruf, label: `Huruf ${h}` }))
+  };
+}
+
+/* Cari Warna: ketuk benda dengan warna yang diminta */
+const WARNA_BENDA = [
+  { warna: "merah", hex: "#e53935", benda: ["🍎", "🍓", "🌹", "🍅"] },
+  { warna: "kuning", hex: "#e0a800", benda: ["🍌", "🌻", "🧀", "🍋"] },
+  { warna: "hijau", hex: "#2e9e5b", benda: ["🥦", "🐸", "🌲", "🥑"] },
+  { warna: "biru", hex: "#3d8ad6", benda: ["🫐", "🌊", "💙", "👖"] },
+  { warna: "ungu", hex: "#8a4fd8", benda: ["🍇", "🍆", "💜", "🔮"] },
+  { warna: "oranye", hex: "#ff9f30", benda: ["🍊", "🥕", "🎃", "🦊"] }
+];
+
+function soalWarna() {
+  const acak = kocok(WARNA_BENDA);
+  const target = acak[0];
+  const lain = acak.slice(1);
+  const pilihan = [{ tampil: target.benda[Math.floor(Math.random() * target.benda.length)], benar: true }];
+  lain.slice(0, 3).forEach((w) => {
+    pilihan.push({ tampil: w.benda[Math.floor(Math.random() * w.benda.length)], benar: false });
+  });
+  return {
+    soal:
+      `<span class="kuis-tanya">Ketuk benda berwarna ` +
+      `<span style="color:${target.hex}">${target.warna}</span>!</span>`,
+    pilihan: kocok(pilihan).map((p) => ({ ...p, label: `${p.benar ? "Benar" : "Salah"} ${p.tampil}` }))
+  };
+}
+
+buatKuis({
+  idSoal: "soalHitung",
+  idPilihan: "pilihHitung",
+  idInfo: "infoHitung",
+  idTombol: "tombolHitung",
+  buatSoal: soalHitung,
+  teksAwal: "Ketuk ▶️ Mulai untuk berhitung"
+});
+
+buatKuis({
+  idSoal: "soalHuruf",
+  idPilihan: "pilihHuruf",
+  idInfo: "infoHuruf",
+  idTombol: "tombolHuruf",
+  buatSoal: soalHuruf,
+  teksAwal: "Ketuk ▶️ Mulai untuk menebak huruf"
+});
+
+buatKuis({
+  idSoal: "soalWarna",
+  idPilihan: "pilihWarna",
+  idInfo: "infoWarna",
+  idTombol: "tombolWarna",
+  buatSoal: soalWarna,
+  teksAwal: "Ketuk ▶️ Mulai untuk mencari warna"
+});
+
 function siapkanBermain() {
   cekMainBaru();
   if (bintangMainEl) bintangMainEl.textContent = state.bintang;
