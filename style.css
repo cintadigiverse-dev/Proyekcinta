@@ -545,7 +545,7 @@ button, input, select { font-family: inherit; }
 .kuis-pilihan-gambar .kuis-pil { font-size: 2.2rem; }
 .kuis-pil .gambar { width: 58px; height: 58px; margin: 0 auto; }
 .kartu svg { width: 72%; height: 72%; display: block; margin: 0 auto; }
-.kartu img { width: 82%; height: 82%; object-fit: contain; border-radius: 10px; display: block; margin: 0 auto; }
+.kartu img { width: 94%; height: 94%; object-fit: contain; border-radius: 10px; display: block; margin: 0 auto; }
 .kartu { display: flex; align-items: center; justify-content: center; }
 
 /* ---------- Modal & gerbang orang tua ---------- */

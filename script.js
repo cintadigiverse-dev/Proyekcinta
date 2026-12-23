@@ -1301,7 +1301,21 @@ const GAMBAR = {
   kupu: { nama: "Kupu-kupu", foto: "gambar/kupu.jpg" },
   matahari: { nama: "Matahari", foto: "gambar/matahari.jpg" },
   kucing: { nama: "Kucing", foto: "gambar/kucing.jpg" },
-  gajah: { nama: "Gajah", foto: "gambar/gajah.jpg" }
+  gajah: { nama: "Gajah", foto: "gambar/gajah.jpg" },
+  sepeda: { nama: "Sepeda", foto: "gambar/sepeda.jpg" },
+  buku: { nama: "Buku", foto: "gambar/buku.jpg" },
+  pensil: { nama: "Pensil", foto: "gambar/pensil.jpg" },
+  jam: { nama: "Jam", foto: "gambar/jam.jpg" },
+  payung: { nama: "Payung", foto: "gambar/payung.jpg" },
+  topi: { nama: "Topi", foto: "gambar/topi.jpg" },
+  sepatu: { nama: "Sepatu", foto: "gambar/sepatu.jpg" },
+  tas: { nama: "Tas", foto: "gambar/tas.jpg" },
+  kursi: { nama: "Kursi", foto: "gambar/kursi.jpg" },
+  bebek: { nama: "Bebek", foto: "gambar/bebek.jpg" },
+  kambing: { nama: "Kambing", foto: "gambar/kambing.jpg" },
+  jerapah: { nama: "Jerapah", foto: "gambar/jerapah.jpg" },
+  singa: { nama: "Singa", foto: "gambar/singa.jpg" },
+  kelinci: { nama: "Kelinci", foto: "gambar/kelinci.jpg" }
 };
 
 function gambar(id, kelas = "sedang") {
@@ -1313,7 +1327,7 @@ function gambar(id, kelas = "sedang") {
 /* ---------- Ingat Kartu ---------- */
 const IKON_KARTU = Object.keys(GAMBAR);
 /* Hadiah bintang mengikuti jumlah pasangan */
-const HADIAH_KARTU = { 6: 5, 8: 7, 12: 10 };
+const HADIAH_KARTU = { 6: 5, 8: 7, 12: 10, 16: 12 };
 let jumlahPasangan = 6;
 let kartuTerbuka = [];
 let jumlahCocok = 0;
@@ -1622,7 +1636,7 @@ function buatKuis({ idSoal, idPilihan, idInfo, idTombol, idTingkat, buatSoal, te
 }
 
 /* Hitung Cepat: hitung gambar, tambah, atau kurang */
-const ID_HITUNG = ["apel", "pisang", "bola", "bunga", "kue", "mobil", "bintang", "ikan", "katak", "balon"];
+const ID_HITUNG = ["apel", "pisang", "bola", "bunga", "kue", "mobil", "bintang", "ikan", "katak", "balon", "sepeda", "buku", "pensil", "jam", "payung", "topi", "sepatu", "tas", "kursi", "bebek", "kambing", "jerapah", "singa", "kelinci"];
 
 /* Angka pilihan di dekat jawaban supaya harus dihitung, bukan ditebak */
 function angkaPilihan(jawaban, maks, butuh) {
@@ -1692,7 +1706,21 @@ const HURUF_ITEM = [
   { id: "pisang", huruf: "P" },
   { id: "rumah", huruf: "R" },
   { id: "semangka", huruf: "S" },
-  { id: "wortel", huruf: "W" }
+  { id: "wortel", huruf: "W" },
+  { id: "sepeda", huruf: "S" },
+  { id: "buku", huruf: "B" },
+  { id: "pensil", huruf: "P" },
+  { id: "jam", huruf: "J" },
+  { id: "payung", huruf: "P" },
+  { id: "topi", huruf: "T" },
+  { id: "sepatu", huruf: "S" },
+  { id: "tas", huruf: "T" },
+  { id: "kursi", huruf: "K" },
+  { id: "bebek", huruf: "B" },
+  { id: "kambing", huruf: "K" },
+  { id: "jerapah", huruf: "J" },
+  { id: "singa", huruf: "S" },
+  { id: "kelinci", huruf: "K" }
 ];
 const SEMUA_HURUF = "ABCDEFGHIJKLMNOPRSTUWY".split("");
 
