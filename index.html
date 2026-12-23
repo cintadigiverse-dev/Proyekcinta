@@ -6,7 +6,7 @@
   <title>Petualangan Kebiasaan Baik</title>
   <meta name="description" content="Aplikasi edukasi dan gamifikasi kebiasaan baik untuk anak usia 4-8 tahun." />
   <meta name="theme-color" content="#fff6e0" />
-  <link rel="stylesheet" href="style.css?v=24" />
+  <link rel="stylesheet" href="style.css?v=26" />
 </head>
 <body>
 
@@ -156,6 +156,10 @@
     <div class="game-kartu">
       <h3 class="section-title">🧮 Hitung Cepat</h3>
       <p class="hint">Hitung gambarnya, lalu ketuk angka yang benar. Ada 8 soal.</p>
+      <div class="pilih-baris" id="tingkatHitung">
+        <button class="btn-mini aktif" data-tingkat="mudah" type="button">😊 Mudah · 1-10</button>
+        <button class="btn-mini" data-tingkat="sulit" type="button">😎 Sulit · sampai 20</button>
+      </div>
       <div class="kuis-soal" id="soalHitung"></div>
       <div class="kuis-pilihan" id="pilihHitung"></div>
       <div class="game-baris">
@@ -167,6 +171,10 @@
     <div class="game-kartu">
       <h3 class="section-title">🔤 Tebak Huruf</h3>
       <p class="hint">Ketuk huruf pertama dari nama gambar itu. Ada 8 soal.</p>
+      <div class="pilih-baris" id="tingkatHuruf">
+        <button class="btn-mini aktif" data-tingkat="mudah" type="button">😊 Mudah · nama tampil</button>
+        <button class="btn-mini" data-tingkat="sulit" type="button">😎 Sulit · tanpa nama</button>
+      </div>
       <div class="kuis-soal" id="soalHuruf"></div>
       <div class="kuis-pilihan" id="pilihHuruf"></div>
       <div class="game-baris">
@@ -178,6 +186,10 @@
     <div class="game-kartu">
       <h3 class="section-title">🎨 Cari Warna</h3>
       <p class="hint">Ketuk benda yang warnanya sesuai permintaan. Ada 8 soal.</p>
+      <div class="pilih-baris" id="tingkatWarna">
+        <button class="btn-mini aktif" data-tingkat="mudah" type="button">😊 Mudah · 4 pilihan</button>
+        <button class="btn-mini" data-tingkat="sulit" type="button">😎 Sulit · 6 pilihan</button>
+      </div>
       <div class="kuis-soal" id="soalWarna"></div>
       <div class="kuis-pilihan kuis-pilihan-gambar" id="pilihWarna"></div>
       <div class="game-baris">
@@ -288,6 +300,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=27"></script>
+  <script src="script.js?v=28"></script>
 </body>
 </html>

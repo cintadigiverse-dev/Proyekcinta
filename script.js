@@ -1281,12 +1281,90 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") aturKeranjang(posisiKeranjang + 8);
 });
 
+/* ---------- Gambar asli (SVG) untuk semua game ---------- */
+const GAMBAR = {
+  apel: {
+    nama: "Apel",
+    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="60" r="30" fill="#e63946"/><path d="M50 34 q2 -12 12 -16" stroke="#6b4423" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="63" cy="20" rx="12" ry="6" fill="#3aa981" transform="rotate(-22 63 20)"/><ellipse cx="38" cy="48" rx="7" ry="11" fill="#ff7b86" opacity="0.55"/></svg>`
+  },
+  pisang: {
+    nama: "Pisang",
+    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M24 30 Q36 66 70 72 Q84 74 84 62 Q84 54 72 54 Q48 52 36 26 Q32 18 27 21 Q21 24 24 30 Z" fill="#ffd84d" stroke="#e0a800" stroke-width="3" stroke-linejoin="round"/><path d="M30 24 q3 -6 7 -7" stroke="#8a6a1a" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`
+  },
+  katak: {
+    nama: "Katak",
+    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="60" r="26" fill="#5fc47f"/><circle cx="34" cy="36" r="12" fill="#5fc47f"/><circle cx="66" cy="36" r="12" fill="#5fc47f"/><circle cx="34" cy="36" r="6.5" fill="#ffffff"/><circle cx="66" cy="36" r="6.5" fill="#ffffff"/><circle cx="34" cy="36" r="3" fill="#26323f"/><circle cx="66" cy="36" r="3" fill="#26323f"/><path d="M38 64 q12 12 24 0" stroke="#2b7a4b" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`
+  },
+  balon: {
+    nama: "Balon",
+    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="42" rx="24" ry="28" fill="#4f9be8"/><path d="M50 70 l-7 9 h14 z" fill="#3d8ad6"/><path d="M50 79 q8 10 0 19" stroke="#9aa8bd" stroke-width="3" fill="none"/><ellipse cx="40" cy="32" rx="6" ry="9" fill="#ffffff" opacity="0.45" transform="rotate(-20 40 32)"/></svg>`
+  },
+  anggur: {
+    nama: "Anggur",
+    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#8a4fd8"><circle cx="42" cy="50" r="11"/><circle cx="58" cy="50" r="11"/><circle cx="50" cy="63" r="11"/><circle cx="36" cy="65" r="10"/><circle cx="64" cy="65" r="10"/></g><path d="M50 40 q0 -14 10 -20" stroke="#6b4423" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="68" cy="18" rx="11" ry="6" fill="#3aa981" transform="rotate(-25 68 18)"/></svg>`
+  },
+  wortel: {
+    nama: "Wortel",
+    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88 L32 34 Q30 24 42 24 L58 24 Q70 24 68 34 Z" fill="#ff8c33"/><path d="M44 42 L40 68 M56 42 L60 68" stroke="#e06f1e" stroke-width="3" stroke-linecap="round"/><path d="M40 24 q-5 -13 3 -20 M50 22 q0 -14 8 -18 M58 24 q6 -12 14 -14" stroke="#3aa981" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`
+  },
+  bola: {
+    nama: "Bola",
+    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="30" fill="#ffffff" stroke="#b8c2d4" stroke-width="3"/><path d="M50 34 l13 9 -5 16 h-16 l-5 -16 z" fill="#2b3550"/><circle cx="26" cy="46" r="7" fill="#2b3550"/><circle cx="74" cy="46" r="7" fill="#2b3550"/><circle cx="38" cy="76" r="7" fill="#2b3550"/><circle cx="62" cy="76" r="7" fill="#2b3550"/></svg>`
+  },
+  bunga: {
+    nama: "Bunga",
+    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#ff8fb1"><circle cx="50" cy="30" r="13"/><circle cx="30" cy="46" r="13"/><circle cx="70" cy="46" r="13"/><circle cx="38" cy="66" r="13"/><circle cx="62" cy="66" r="13"/></g><circle cx="50" cy="49" r="10" fill="#ffd166"/><path d="M50 75 q3 12 -2 18" stroke="#3aa981" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`
+  },
+  kue: {
+    nama: "Kue",
+    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 52 h44 l-6 34 q-1 6 -7 6 h-18 q-6 0 -7 -6 z" fill="#ffd166"/><path d="M29 52 q0 -18 14 -18 q4 -10 13 -10 q10 0 12 10 q12 2 10 18 z" fill="#ff9fb2"/><circle cx="50" cy="26" r="4.5" fill="#e63946"/></svg>`
+  },
+  mobil: {
+    nama: "Mobil",
+    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M32 58 q4 -16 18 -16 h10 q12 0 16 16 z" fill="#c9342f"/><path d="M38 56 q3 -10 13 -10 h5 q8 0 11 10 z" fill="#c5e7ff"/><path d="M14 66 q0 -10 10 -10 h52 q10 0 10 10 v8 h-72 z" fill="#e63946"/><circle cx="30" cy="76" r="9" fill="#2b3550"/><circle cx="70" cy="76" r="9" fill="#2b3550"/><circle cx="30" cy="76" r="3.5" fill="#c9d2e0"/><circle cx="70" cy="76" r="3.5" fill="#c9d2e0"/></svg>`
+  },
+  bintang: {
+    nama: "Bintang",
+    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12 l12 25 27 3 -20 19 5 27 -24 -13 -24 13 5 -27 -20 -19 27 -3 z" fill="#ffd166" stroke="#e0a800" stroke-width="3" stroke-linejoin="round"/></svg>`
+  },
+  ikan: {
+    nama: "Ikan",
+    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="46" cy="54" rx="30" ry="19" fill="#4aa8e0"/><path d="M74 54 l20 -16 v32 z" fill="#2f86bd"/><circle cx="32" cy="50" r="5" fill="#ffffff"/><circle cx="32" cy="50" r="2.4" fill="#26323f"/><path d="M42 40 q10 -12 20 -4" stroke="#2f86bd" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M52 62 q8 6 16 0" stroke="#2f86bd" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`
+  },
+  rumah: {
+    nama: "Rumah",
+    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 50 L50 20 L82 50 z" fill="#e63946"/><rect x="28" y="50" width="44" height="34" rx="3" fill="#ffe3c8"/><rect x="42" y="62" width="16" height="22" rx="2" fill="#8a5a2b"/><rect x="32" y="56" width="9" height="9" rx="2" fill="#bfe6ff"/><rect x="60" y="56" width="9" height="9" rx="2" fill="#bfe6ff"/></svg>`
+  },
+  semangka: {
+    nama: "Semangka",
+    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 84 a34 34 0 0 1 -34 -34 h68 a34 34 0 0 1 -34 34 z" fill="#e63946"/><path d="M50 84 a34 34 0 0 1 -34 -34 h68 a34 34 0 0 1 -34 34 z" fill="none" stroke="#3aa981" stroke-width="7" stroke-linejoin="round"/><g fill="#2b231d"><ellipse cx="40" cy="60" rx="3" ry="2"/><ellipse cx="58" cy="58" rx="3" ry="2"/><ellipse cx="49" cy="70" rx="3" ry="2"/></g></svg>`
+  },
+  kupu: {
+    nama: "Kupu-kupu",
+    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="34" cy="40" rx="17" ry="14" fill="#c5b3ff"/><ellipse cx="66" cy="40" rx="17" ry="14" fill="#c5b3ff"/><ellipse cx="37" cy="67" rx="14" ry="12" fill="#ff9fb2"/><ellipse cx="63" cy="67" rx="14" ry="12" fill="#ff9fb2"/><rect x="47" y="32" width="6" height="42" rx="3" fill="#5b4a3a"/><path d="M50 32 q-6 -10 -12 -12 M50 32 q6 -10 12 -12" stroke="#5b4a3a" stroke-width="2" fill="none"/></svg>`
+  },
+  matahari: {
+    nama: "Matahari",
+    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#ffb300" stroke-width="5" stroke-linecap="round"><path d="M50 20 v-12"/><path d="M50 96 v-12"/><path d="M18 56 h-12"/><path d="M94 56 h-12"/><path d="M26 30 l-9 -9"/><path d="M74 30 l9 -9"/><path d="M26 82 l-9 9"/><path d="M74 82 l9 9"/></g><circle cx="50" cy="56" r="21" fill="#ffcf3f"/></svg>`
+  },
+  kucing: {
+    nama: "Kucing",
+    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 34 l-3 -19 20 9 z" fill="#ffab5e"/><path d="M72 34 l3 -19 -20 9 z" fill="#ffab5e"/><circle cx="50" cy="54" r="27" fill="#ffab5e"/><circle cx="40" cy="50" r="4.2" fill="#2b3550"/><circle cx="60" cy="50" r="4.2" fill="#2b3550"/><path d="M50 58 l-4 5 h8 z" fill="#ff7fa8"/><path d="M44 68 q6 5 12 0" stroke="#b06a2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24 56 h-10 M76 56 h10" stroke="#b06a2a" stroke-width="2.5" stroke-linecap="round"/></svg>`
+  },
+  gajah: {
+    nama: "Gajah",
+    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="26" cy="44" r="15" fill="#9aa8bd"/><circle cx="74" cy="44" r="15" fill="#9aa8bd"/><circle cx="50" cy="48" r="26" fill="#a9b6c9"/><path d="M50 58 q7 12 3 22 q-3 8 -11 5 q-7 -3 -4 -10" fill="#a9b6c9" stroke="#8f9db3" stroke-width="2"/><circle cx="40" cy="44" r="3.8" fill="#26323f"/><circle cx="60" cy="44" r="3.8" fill="#26323f"/></svg>`
+  }
+};
+
+function gambar(id, kelas = "sedang") {
+  const g = GAMBAR[id];
+  if (!g) return "";
+  return `<span class="gambar ${kelas}" role="img" aria-label="${g.nama}">${g.svg}</span>`;
+}
+
 /* ---------- Ingat Kartu ---------- */
-const IKON_KARTU = [
-  "🐶", "🐱", "🐰", "🐼", "🦊", "🐸",
-  "🐵", "🐷", "🦁", "🐢", "🐳", "🦄",
-  "🐝", "🐞", "🐧", "🦋", "🐙", "🐨"
-];
+const IKON_KARTU = Object.keys(GAMBAR);
 /* Hadiah bintang mengikuti jumlah pasangan */
 const HADIAH_KARTU = { 6: 5, 8: 7, 12: 10 };
 let jumlahPasangan = 6;
@@ -1322,6 +1400,7 @@ function kartuBaru() {
     b.className = "kartu";
     b.textContent = "❓";
     b.dataset.ikon = ikon;
+    b.dataset.gambar = gambar(ikon, "sedang");
     b.setAttribute("aria-label", "Kartu tertutup");
     b.addEventListener("click", () => bukaKartu(b));
     papanKartuEl.appendChild(b);
@@ -1331,8 +1410,8 @@ function kartuBaru() {
 function bukaKartu(kartu) {
   if (kunciKartu || kartu.classList.contains("buka") || kartu.classList.contains("cocok")) return;
   kartu.classList.add("buka");
-  kartu.textContent = kartu.dataset.ikon;
-  kartu.setAttribute("aria-label", "Kartu terbuka");
+  kartu.innerHTML = kartu.dataset.gambar;
+  kartu.setAttribute("aria-label", `Kartu terbuka: ${GAMBAR[kartu.dataset.ikon]?.nama || "gambar"}`);
   bunyiKlik();
   kartuTerbuka.push(kartu);
 
@@ -1389,11 +1468,13 @@ document.getElementById("btnUlangKartu").addEventListener("click", () => {
 /* ---------- Mesin kuis (dipakai Hitung Cepat, Tebak Huruf, Cari Warna) ---------- */
 const TOTAL_SOAL = 8;
 
-function buatKuis({ idSoal, idPilihan, idInfo, idTombol, buatSoal, teksAwal }) {
+function buatKuis({ idSoal, idPilihan, idInfo, idTombol, idTingkat, buatSoal, teksAwal }) {
   const wadahSoal = document.getElementById(idSoal);
   const wadahPilihan = document.getElementById(idPilihan);
   const infoEl = document.getElementById(idInfo);
   const tombol = document.getElementById(idTombol);
+  const tombolTingkat = idTingkat ? [...document.querySelectorAll(`#${idTingkat} [data-tingkat]`)] : [];
+  let tingkat = "mudah";
   let nomor = 0;
   let benar = 0;
   let jalan = false;
@@ -1403,7 +1484,7 @@ function buatKuis({ idSoal, idPilihan, idInfo, idTombol, buatSoal, teksAwal }) {
   function tampilAwal() {
     wadahSoal.innerHTML = `<span class="kuis-kosong">${teksAwal}</span>`;
     wadahPilihan.innerHTML = "";
-    infoEl.textContent = `Benar: 0 dari ${TOTAL_SOAL}`;
+    infoEl.textContent = tingkat === "sulit" ? `Benar: 0 dari ${TOTAL_SOAL} · 2 bintang per soal` : `Benar: 0 dari ${TOTAL_SOAL}`;
   }
 
   function akhiri(tanpaHadiah) {
@@ -1416,7 +1497,7 @@ function buatKuis({ idSoal, idPilihan, idInfo, idTombol, buatSoal, teksAwal }) {
       pesan("Permainan dihentikan.");
       return;
     }
-    const dapat = beriBintangGame(benar);
+    const dapat = beriBintangGame(benar * (tingkat === "sulit" ? 2 : 1));
     if (benar > 0) pesanHadiahGame(`Kamu benar ${benar} soal.`, dapat, "");
     else pesan("Belum ada jawaban benar. Coba lagi, ya!");
   }
@@ -1429,7 +1510,7 @@ function buatKuis({ idSoal, idPilihan, idInfo, idTombol, buatSoal, teksAwal }) {
     }
     nomor += 1;
     kunci = false;
-    const s = buatSoal();
+    const s = buatSoal(tingkat);
     wadahSoal.innerHTML = s.soal;
     wadahPilihan.innerHTML = "";
     s.pilihan.forEach((p) => {
@@ -1464,6 +1545,19 @@ function buatKuis({ idSoal, idPilihan, idInfo, idTombol, buatSoal, teksAwal }) {
     jeda = setTimeout(soalBerikut, tepat ? 750 : 1300);
   }
 
+  tombolTingkat.forEach((b) => {
+    b.addEventListener("click", () => {
+      if (jalan) {
+        pesan("Tekan Stop dulu, lalu ganti tingkat.");
+        return;
+      }
+      tingkat = b.dataset.tingkat === "sulit" ? "sulit" : "mudah";
+      tombolTingkat.forEach((x) => x.classList.toggle("aktif", x === b));
+      bunyiKlik();
+      tampilAwal();
+    });
+  });
+
   tombol.addEventListener("click", () => {
     if (jalan) {
       akhiri(true);
@@ -1475,7 +1569,7 @@ function buatKuis({ idSoal, idPilihan, idInfo, idTombol, buatSoal, teksAwal }) {
     benar = 0;
     kunci = false;
     tombol.textContent = "⏸ Stop";
-    infoEl.textContent = `Benar: 0 dari ${TOTAL_SOAL}`;
+    infoEl.textContent = tingkat === "sulit" ? `Benar: 0 dari ${TOTAL_SOAL} · 2 bintang per soal` : `Benar: 0 dari ${TOTAL_SOAL}`;
     soalBerikut();
   });
 
@@ -1483,79 +1577,103 @@ function buatKuis({ idSoal, idPilihan, idInfo, idTombol, buatSoal, teksAwal }) {
 }
 
 /* Hitung Cepat: hitung jumlah gambar lalu pilih angkanya */
-const EMOJI_HITUNG = ["🍎", "🍌", "⚽", "🐤", "🌸", "🍪", "🚗", "⭐"];
+const ID_HITUNG = ["apel", "pisang", "bola", "bunga", "kue", "mobil", "bintang", "ikan", "katak", "balon"];
 
-function soalHitung() {
-  const emoji = EMOJI_HITUNG[Math.floor(Math.random() * EMOJI_HITUNG.length)];
-  const jumlah = 1 + Math.floor(Math.random() * 10);
-  const angka = [jumlah];
-  while (angka.length < 4) {
-    const calon = 1 + Math.floor(Math.random() * 10);
-    if (!angka.includes(calon)) angka.push(calon);
-  }
+function soalHitung(tingkat) {
+  const sulit = tingkat === "sulit";
+  const id = ID_HITUNG[Math.floor(Math.random() * ID_HITUNG.length)];
+  const nama = GAMBAR[id].nama;
+  const jumlah = sulit ? 8 + Math.floor(Math.random() * 13) : 1 + Math.floor(Math.random() * 10);
+  const maks = sulit ? 20 : 10;
+
+  const lain = [];
+  for (let n = 1; n <= maks; n++) if (n !== jumlah) lain.push(n);
+  lain.sort((a, b) => Math.abs(a - jumlah) - Math.abs(b - jumlah) || a - b);
+  const angka = kocok([jumlah, ...(sulit ? lain.slice(0, 5) : kocok(lain).slice(0, 3))]);
+
+  const deret = Array.from({ length: jumlah }, () => gambar(id, "kecil")).join("");
   return {
     soal:
-      `<span class="kuis-tanya">Ada berapa ${emoji}?</span>` +
-      `<span class="kuis-deret">${emoji.repeat(jumlah)}</span>`,
-    pilihan: kocok(angka).map((n) => ({ tampil: String(n), benar: n === jumlah, label: `Jawaban ${n}` }))
+      `<span class="kuis-tanya">Ada berapa ${nama.toLowerCase()}?</span>` +
+      `<span class="kuis-deret">${deret}</span>`,
+    pilihan: angka.map((n) => ({ tampil: String(n), benar: n === jumlah, label: `Jawaban ${n}` }))
   };
 }
 
 /* Tebak Huruf: huruf pertama dari nama gambar */
 const HURUF_ITEM = [
-  { emoji: "🍎", nama: "Apel", huruf: "A" },
-  { emoji: "🍌", nama: "Pisang", huruf: "P" },
-  { emoji: "🐱", nama: "Kucing", huruf: "K" },
-  { emoji: "🐶", nama: "Anjing", huruf: "A" },
-  { emoji: "🐘", nama: "Gajah", huruf: "G" },
-  { emoji: "🍇", nama: "Anggur", huruf: "A" },
-  { emoji: "🏠", nama: "Rumah", huruf: "R" },
-  { emoji: "🚗", nama: "Mobil", huruf: "M" },
-  { emoji: "🐟", nama: "Ikan", huruf: "I" },
-  { emoji: "🌞", nama: "Matahari", huruf: "M" },
-  { emoji: "⚽", nama: "Bola", huruf: "B" },
-  { emoji: "🍉", nama: "Semangka", huruf: "S" },
-  { emoji: "🐸", nama: "Katak", huruf: "K" }
+  { id: "apel", huruf: "A" },
+  { id: "anggur", huruf: "A" },
+  { id: "balon", huruf: "B" },
+  { id: "bola", huruf: "B" },
+  { id: "bunga", huruf: "B" },
+  { id: "bintang", huruf: "B" },
+  { id: "gajah", huruf: "G" },
+  { id: "ikan", huruf: "I" },
+  { id: "katak", huruf: "K" },
+  { id: "kue", huruf: "K" },
+  { id: "kucing", huruf: "K" },
+  { id: "kupu", huruf: "K" },
+  { id: "mobil", huruf: "M" },
+  { id: "matahari", huruf: "M" },
+  { id: "pisang", huruf: "P" },
+  { id: "rumah", huruf: "R" },
+  { id: "semangka", huruf: "S" },
+  { id: "wortel", huruf: "W" }
 ];
 const SEMUA_HURUF = "ABCDEFGHIJKLMNOPRSTUWY".split("");
 
-function soalHuruf() {
+function soalHuruf(tingkat) {
+  const sulit = tingkat === "sulit";
   const item = HURUF_ITEM[Math.floor(Math.random() * HURUF_ITEM.length)];
+  const nama = GAMBAR[item.id].nama;
   const pilihan = [item.huruf];
   const cadangan = kocok(SEMUA_HURUF.filter((h) => h !== item.huruf));
-  for (let i = 0; i < 3; i++) pilihan.push(cadangan[i]);
+  const butuh = sulit ? 5 : 3;
+  for (let i = 0; i < butuh; i++) pilihan.push(cadangan[i]);
   return {
     soal:
-      `<span class="kuis-tanya">Huruf pertama dari nama gambar ini?</span>` +
-      `<span class="kuis-gambar">${item.emoji}</span>` +
-      `<span class="kuis-tanya">${item.nama}</span>`,
+      `<span class="kuis-tanya">Huruf pertama dari gambar ini?</span>` +
+      `<span class="kuis-gambar">${gambar(item.id, "besar")}</span>` +
+      (sulit ? "" : `<span class="kuis-tanya">${nama}</span>`),
     pilihan: kocok(pilihan).map((h) => ({ tampil: h, benar: h === item.huruf, label: `Huruf ${h}` }))
   };
 }
 
 /* Cari Warna: ketuk benda dengan warna yang diminta */
 const WARNA_BENDA = [
-  { warna: "merah", hex: "#e53935", benda: ["🍎", "🍓", "🌹", "🍅"] },
-  { warna: "kuning", hex: "#e0a800", benda: ["🍌", "🌻", "🧀", "🍋"] },
-  { warna: "hijau", hex: "#2e9e5b", benda: ["🥦", "🐸", "🌲", "🥑"] },
-  { warna: "biru", hex: "#3d8ad6", benda: ["🫐", "🌊", "💙", "👖"] },
-  { warna: "ungu", hex: "#8a4fd8", benda: ["🍇", "🍆", "💜", "🔮"] },
-  { warna: "oranye", hex: "#ff9f30", benda: ["🍊", "🥕", "🎃", "🦊"] }
+  { warna: "merah", hex: "#e53935", benda: ["apel", "mobil"] },
+  { warna: "kuning", hex: "#e0a800", benda: ["pisang", "bintang", "matahari"] },
+  { warna: "hijau", hex: "#2e9e5b", benda: ["katak"] },
+  { warna: "biru", hex: "#3d8ad6", benda: ["balon", "ikan"] },
+  { warna: "ungu", hex: "#8a4fd8", benda: ["anggur", "kupu"] },
+  { warna: "oranye", hex: "#ff9f30", benda: ["wortel", "kucing"] },
+  { warna: "pink", hex: "#d64b7a", benda: ["bunga", "kue"] }
 ];
 
-function soalWarna() {
-  const acak = kocok(WARNA_BENDA);
+function soalWarna(tingkat) {
+  const sulit = tingkat === "sulit";
+  const dasar = ["merah", "kuning", "hijau", "biru", "ungu"];
+  const daftar = sulit ? WARNA_BENDA : WARNA_BENDA.filter((w) => dasar.includes(w.warna));
+  const acak = kocok(daftar);
   const target = acak[0];
   const lain = acak.slice(1);
-  const pilihan = [{ tampil: target.benda[Math.floor(Math.random() * target.benda.length)], benar: true }];
-  lain.slice(0, 3).forEach((w) => {
-    pilihan.push({ tampil: w.benda[Math.floor(Math.random() * w.benda.length)], benar: false });
+  const pilihBenda = (w) => w.benda[Math.floor(Math.random() * w.benda.length)];
+
+  const pilihan = [{ id: pilihBenda(target), benar: true }];
+  lain.slice(0, sulit ? 5 : 3).forEach((w) => {
+    pilihan.push({ id: pilihBenda(w), benar: false });
   });
+
   return {
     soal:
       `<span class="kuis-tanya">Ketuk benda berwarna ` +
       `<span style="color:${target.hex}">${target.warna}</span>!</span>`,
-    pilihan: kocok(pilihan).map((p) => ({ ...p, label: `${p.benar ? "Benar" : "Salah"} ${p.tampil}` }))
+    pilihan: kocok(pilihan).map((p) => ({
+      tampil: gambar(p.id, "sedang"),
+      benar: p.benar,
+      label: `${p.benar ? "Benar" : "Bukan"} ${GAMBAR[p.id].nama}`
+    }))
   };
 }
 
@@ -1564,6 +1682,7 @@ buatKuis({
   idPilihan: "pilihHitung",
   idInfo: "infoHitung",
   idTombol: "tombolHitung",
+  idTingkat: "tingkatHitung",
   buatSoal: soalHitung,
   teksAwal: "Ketuk ▶️ Mulai untuk berhitung"
 });
@@ -1573,6 +1692,7 @@ buatKuis({
   idPilihan: "pilihHuruf",
   idInfo: "infoHuruf",
   idTombol: "tombolHuruf",
+  idTingkat: "tingkatHuruf",
   buatSoal: soalHuruf,
   teksAwal: "Ketuk ▶️ Mulai untuk menebak huruf"
 });
@@ -1582,6 +1702,7 @@ buatKuis({
   idPilihan: "pilihWarna",
   idInfo: "infoWarna",
   idTombol: "tombolWarna",
+  idTingkat: "tingkatWarna",
   buatSoal: soalWarna,
   teksAwal: "Ketuk ▶️ Mulai untuk mencari warna"
 });
