@@ -6,7 +6,7 @@
   <title>Petualangan Kebiasaan Baik</title>
   <meta name="description" content="Aplikasi edukasi dan gamifikasi kebiasaan baik untuk anak usia 4-8 tahun." />
   <meta name="theme-color" content="#fff6e0" />
-  <link rel="stylesheet" href="style.css?v=28" />
+  <link rel="stylesheet" href="style.css?v=29" />
 </head>
 <body>
 
@@ -141,6 +141,12 @@
     <div class="game-kartu">
       <h3 class="section-title">🃏 Ingat Kartu</h3>
       <p class="hint">Buka dua kartu. Kalau gambarnya sama, kartu tetap terbuka. Pilih jumlah kartunya dulu.</p>
+      <div class="pilih-baris">
+        <button class="btn-mini" id="btnGaleriKartu" type="button">🖼️ Foto dari galeri</button>
+        <button class="btn-mini" id="btnHapusFotoKartu" type="button" hidden>🗑️ Hapus foto</button>
+      </div>
+      <p class="hint" id="infoFotoKartu">Belum ada foto sendiri. Kartu memakai gambar bawaan.</p>
+      <input type="file" id="fileKartu" accept="image/*" multiple hidden>
       <div class="pilih-baris" id="pilihTingkat">
         <button class="btn-mini aktif" data-pasangan="6" type="button">😊 Mudah · 6 pasang</button>
         <button class="btn-mini" data-pasangan="8" type="button">🙂 Sedang · 8 pasang</button>
@@ -301,6 +307,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=30"></script>
+  <script src="script.js?v=31"></script>
 </body>
 </html>

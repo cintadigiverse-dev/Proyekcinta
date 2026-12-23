@@ -271,6 +271,7 @@ function muatState() {
     if (!Array.isArray(gabung.misi)) gabung.misi = dasar.misi;
     if (!gabung.selesai || typeof gabung.selesai !== "object") gabung.selesai = {};
     if (!gabung.riwayat || typeof gabung.riwayat !== "object") gabung.riwayat = {};
+    if (!Array.isArray(gabung.fotoKartu)) gabung.fotoKartu = [];
     /* Data lama memakai emoji. Ganti dengan avatar SVG bawaan. */
     if (typeof gabung.avatar === "string") gabung.avatar = avatarBawaan();
     gabung.avatar = { ...avatarBawaan(), ...gabung.avatar };
@@ -1339,14 +1340,23 @@ function kartuBaru() {
   kunciKartu = false;
   gambarInfoKartu();
 
-  const pilihan = kocok(IKON_KARTU).slice(0, jumlahPasangan);
-  kocok([...pilihan, ...pilihan]).forEach((ikon) => {
+  const sendiri = (state.fotoKartu || []).slice(0, jumlahPasangan);
+  const pilihan = sendiri.map((src, i) => ({
+    kunci: `foto-${i}`,
+    html: `<img src="${src}" alt="" draggable="false">`
+  }));
+  if (pilihan.length < jumlahPasangan) {
+    kocok(IKON_KARTU)
+      .slice(0, jumlahPasangan - pilihan.length)
+      .forEach((ikon) => pilihan.push({ kunci: ikon, html: gambar(ikon, "sedang") }));
+  }
+  kocok([...pilihan, ...pilihan]).forEach((k) => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "kartu";
     b.textContent = "❓";
-    b.dataset.ikon = ikon;
-    b.dataset.gambar = gambar(ikon, "sedang");
+    b.dataset.ikon = k.kunci;
+    b.dataset.gambar = k.html;
     b.setAttribute("aria-label", "Kartu tertutup");
     b.addEventListener("click", () => bukaKartu(b));
     papanKartuEl.appendChild(b);
@@ -1410,6 +1420,95 @@ document.getElementById("btnUlangKartu").addEventListener("click", () => {
   bunyiKlik();
   pesan("Kartu baru siap!");
 });
+
+/* Foto sendiri untuk kartu, diambil dari galeri perangkat */
+const fileKartuEl = document.getElementById("fileKartu");
+const btnHapusFotoEl = document.getElementById("btnHapusFotoKartu");
+const infoFotoEl = document.getElementById("infoFotoKartu");
+const BATAS_FOTO = 12;
+
+function perbaruiInfoFoto() {
+  const jumlah = (state.fotoKartu || []).length;
+  if (infoFotoEl) {
+    infoFotoEl.textContent = jumlah
+      ? `Foto sendiri: ${jumlah}. Kartu memakai foto ini.`
+      : "Belum ada foto sendiri. Kartu memakai gambar bawaan.";
+  }
+  if (btnHapusFotoEl) btnHapusFotoEl.hidden = jumlah === 0;
+}
+
+function bacaFoto(file) {
+  return new Promise((selesai) => {
+    const pembaca = new FileReader();
+    pembaca.onload = () => selesai(String(pembaca.result || ""));
+    pembaca.onerror = () => selesai("");
+    pembaca.readAsDataURL(file);
+  });
+}
+
+/* Perkecil foto jadi persegi 280 px supaya ringan disimpan */
+function kecilkanFoto(sumber) {
+  return new Promise((selesai) => {
+    const img = new Image();
+    img.onload = () => {
+      const sisi = 280;
+      const kanvas = document.createElement("canvas");
+      kanvas.width = sisi;
+      kanvas.height = sisi;
+      const ctx = kanvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, sisi, sisi);
+      const skala = Math.max(sisi / img.width, sisi / img.height);
+      const w = img.width * skala;
+      const h = img.height * skala;
+      ctx.drawImage(img, (sisi - w) / 2, (sisi - h) / 2, w, h);
+      selesai(kanvas.toDataURL("image/jpeg", 0.72));
+    };
+    img.onerror = () => selesai("");
+    img.src = sumber;
+  });
+}
+
+document.getElementById("btnGaleriKartu").addEventListener("click", () => {
+  fileKartuEl.click();
+});
+
+fileKartuEl.addEventListener("change", async () => {
+  const daftar = Array.from(fileKartuEl.files || []).filter((f) => f.type.startsWith("image/"));
+  if (!daftar.length) return;
+  pesan("Menyiapkan foto...");
+  const hasil = [];
+  for (const file of daftar.slice(0, BATAS_FOTO)) {
+    const mentah = await bacaFoto(file);
+    if (!mentah) continue;
+    const kecil = await kecilkanFoto(mentah);
+    if (kecil) hasil.push(kecil);
+  }
+  fileKartuEl.value = "";
+  if (!hasil.length) {
+    pesan("Foto tidak bisa dibaca. Coba foto lain.");
+    return;
+  }
+  const simpan = [...(state.fotoKartu || []), ...hasil].slice(-BATAS_FOTO);
+  while (simpan.length > 1 && JSON.stringify(simpan).length > 1500000) simpan.shift();
+  state.fotoKartu = simpan;
+  simpanState();
+  perbaruiInfoFoto();
+  kartuBaru();
+  bunyiCeria();
+  pesan(`Siap! ${simpan.length} foto dipakai di kartu.`);
+});
+
+btnHapusFotoEl.addEventListener("click", () => {
+  state.fotoKartu = [];
+  simpanState();
+  perbaruiInfoFoto();
+  kartuBaru();
+  bunyiKlik();
+  pesan("Foto sendiri dihapus. Kartu memakai gambar bawaan.");
+});
+
+perbaruiInfoFoto();
 
 /* ---------- Mesin kuis (dipakai Hitung Cepat, Tebak Huruf, Cari Warna) ---------- */
 const TOTAL_SOAL = 8;
