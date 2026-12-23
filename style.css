@@ -514,6 +514,7 @@ button, input, select { font-family: inherit; }
 .kuis-deret { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; }
 .gambar { display: inline-block; line-height: 0; }
 .gambar svg { width: 100%; height: 100%; display: block; }
+.gambar img { width: 100%; height: 100%; display: block; object-fit: contain; border-radius: 8px; }
 .gambar.kecil { width: 42px; height: 42px; }
 .gambar.sedang { width: 64px; height: 64px; }
 .gambar.besar { width: 120px; height: 120px; margin: 0 auto; }
@@ -543,6 +544,7 @@ button, input, select { font-family: inherit; }
 .kuis-pilihan-gambar .kuis-pil { font-size: 2.2rem; }
 .kuis-pil .gambar { width: 58px; height: 58px; margin: 0 auto; }
 .kartu svg { width: 72%; height: 72%; display: block; margin: 0 auto; }
+.kartu img { width: 82%; height: 82%; object-fit: contain; border-radius: 10px; display: block; margin: 0 auto; }
 .kartu { display: flex; align-items: center; justify-content: center; }
 
 /* ---------- Modal & gerbang orang tua ---------- */

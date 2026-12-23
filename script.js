@@ -1281,86 +1281,32 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") aturKeranjang(posisiKeranjang + 8);
 });
 
-/* ---------- Gambar asli (SVG) untuk semua game ---------- */
+/* ---------- Gambar asli (foto benda nyata) untuk semua game ---------- */
 const GAMBAR = {
-  apel: {
-    nama: "Apel",
-    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="60" r="30" fill="#e63946"/><path d="M50 34 q2 -12 12 -16" stroke="#6b4423" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="63" cy="20" rx="12" ry="6" fill="#3aa981" transform="rotate(-22 63 20)"/><ellipse cx="38" cy="48" rx="7" ry="11" fill="#ff7b86" opacity="0.55"/></svg>`
-  },
-  pisang: {
-    nama: "Pisang",
-    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M24 30 Q36 66 70 72 Q84 74 84 62 Q84 54 72 54 Q48 52 36 26 Q32 18 27 21 Q21 24 24 30 Z" fill="#ffd84d" stroke="#e0a800" stroke-width="3" stroke-linejoin="round"/><path d="M30 24 q3 -6 7 -7" stroke="#8a6a1a" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`
-  },
-  katak: {
-    nama: "Katak",
-    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="60" r="26" fill="#5fc47f"/><circle cx="34" cy="36" r="12" fill="#5fc47f"/><circle cx="66" cy="36" r="12" fill="#5fc47f"/><circle cx="34" cy="36" r="6.5" fill="#ffffff"/><circle cx="66" cy="36" r="6.5" fill="#ffffff"/><circle cx="34" cy="36" r="3" fill="#26323f"/><circle cx="66" cy="36" r="3" fill="#26323f"/><path d="M38 64 q12 12 24 0" stroke="#2b7a4b" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`
-  },
-  balon: {
-    nama: "Balon",
-    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="42" rx="24" ry="28" fill="#4f9be8"/><path d="M50 70 l-7 9 h14 z" fill="#3d8ad6"/><path d="M50 79 q8 10 0 19" stroke="#9aa8bd" stroke-width="3" fill="none"/><ellipse cx="40" cy="32" rx="6" ry="9" fill="#ffffff" opacity="0.45" transform="rotate(-20 40 32)"/></svg>`
-  },
-  anggur: {
-    nama: "Anggur",
-    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#8a4fd8"><circle cx="42" cy="50" r="11"/><circle cx="58" cy="50" r="11"/><circle cx="50" cy="63" r="11"/><circle cx="36" cy="65" r="10"/><circle cx="64" cy="65" r="10"/></g><path d="M50 40 q0 -14 10 -20" stroke="#6b4423" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="68" cy="18" rx="11" ry="6" fill="#3aa981" transform="rotate(-25 68 18)"/></svg>`
-  },
-  wortel: {
-    nama: "Wortel",
-    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88 L32 34 Q30 24 42 24 L58 24 Q70 24 68 34 Z" fill="#ff8c33"/><path d="M44 42 L40 68 M56 42 L60 68" stroke="#e06f1e" stroke-width="3" stroke-linecap="round"/><path d="M40 24 q-5 -13 3 -20 M50 22 q0 -14 8 -18 M58 24 q6 -12 14 -14" stroke="#3aa981" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`
-  },
-  bola: {
-    nama: "Bola",
-    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="30" fill="#ffffff" stroke="#b8c2d4" stroke-width="3"/><path d="M50 34 l13 9 -5 16 h-16 l-5 -16 z" fill="#2b3550"/><circle cx="26" cy="46" r="7" fill="#2b3550"/><circle cx="74" cy="46" r="7" fill="#2b3550"/><circle cx="38" cy="76" r="7" fill="#2b3550"/><circle cx="62" cy="76" r="7" fill="#2b3550"/></svg>`
-  },
-  bunga: {
-    nama: "Bunga",
-    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#ff8fb1"><circle cx="50" cy="30" r="13"/><circle cx="30" cy="46" r="13"/><circle cx="70" cy="46" r="13"/><circle cx="38" cy="66" r="13"/><circle cx="62" cy="66" r="13"/></g><circle cx="50" cy="49" r="10" fill="#ffd166"/><path d="M50 75 q3 12 -2 18" stroke="#3aa981" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`
-  },
-  kue: {
-    nama: "Kue",
-    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 52 h44 l-6 34 q-1 6 -7 6 h-18 q-6 0 -7 -6 z" fill="#ffd166"/><path d="M29 52 q0 -18 14 -18 q4 -10 13 -10 q10 0 12 10 q12 2 10 18 z" fill="#ff9fb2"/><circle cx="50" cy="26" r="4.5" fill="#e63946"/></svg>`
-  },
-  mobil: {
-    nama: "Mobil",
-    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M32 58 q4 -16 18 -16 h10 q12 0 16 16 z" fill="#c9342f"/><path d="M38 56 q3 -10 13 -10 h5 q8 0 11 10 z" fill="#c5e7ff"/><path d="M14 66 q0 -10 10 -10 h52 q10 0 10 10 v8 h-72 z" fill="#e63946"/><circle cx="30" cy="76" r="9" fill="#2b3550"/><circle cx="70" cy="76" r="9" fill="#2b3550"/><circle cx="30" cy="76" r="3.5" fill="#c9d2e0"/><circle cx="70" cy="76" r="3.5" fill="#c9d2e0"/></svg>`
-  },
-  bintang: {
-    nama: "Bintang",
-    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12 l12 25 27 3 -20 19 5 27 -24 -13 -24 13 5 -27 -20 -19 27 -3 z" fill="#ffd166" stroke="#e0a800" stroke-width="3" stroke-linejoin="round"/></svg>`
-  },
-  ikan: {
-    nama: "Ikan",
-    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="46" cy="54" rx="30" ry="19" fill="#4aa8e0"/><path d="M74 54 l20 -16 v32 z" fill="#2f86bd"/><circle cx="32" cy="50" r="5" fill="#ffffff"/><circle cx="32" cy="50" r="2.4" fill="#26323f"/><path d="M42 40 q10 -12 20 -4" stroke="#2f86bd" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M52 62 q8 6 16 0" stroke="#2f86bd" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`
-  },
-  rumah: {
-    nama: "Rumah",
-    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 50 L50 20 L82 50 z" fill="#e63946"/><rect x="28" y="50" width="44" height="34" rx="3" fill="#ffe3c8"/><rect x="42" y="62" width="16" height="22" rx="2" fill="#8a5a2b"/><rect x="32" y="56" width="9" height="9" rx="2" fill="#bfe6ff"/><rect x="60" y="56" width="9" height="9" rx="2" fill="#bfe6ff"/></svg>`
-  },
-  semangka: {
-    nama: "Semangka",
-    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 84 a34 34 0 0 1 -34 -34 h68 a34 34 0 0 1 -34 34 z" fill="#e63946"/><path d="M50 84 a34 34 0 0 1 -34 -34 h68 a34 34 0 0 1 -34 34 z" fill="none" stroke="#3aa981" stroke-width="7" stroke-linejoin="round"/><g fill="#2b231d"><ellipse cx="40" cy="60" rx="3" ry="2"/><ellipse cx="58" cy="58" rx="3" ry="2"/><ellipse cx="49" cy="70" rx="3" ry="2"/></g></svg>`
-  },
-  kupu: {
-    nama: "Kupu-kupu",
-    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="34" cy="40" rx="17" ry="14" fill="#c5b3ff"/><ellipse cx="66" cy="40" rx="17" ry="14" fill="#c5b3ff"/><ellipse cx="37" cy="67" rx="14" ry="12" fill="#ff9fb2"/><ellipse cx="63" cy="67" rx="14" ry="12" fill="#ff9fb2"/><rect x="47" y="32" width="6" height="42" rx="3" fill="#5b4a3a"/><path d="M50 32 q-6 -10 -12 -12 M50 32 q6 -10 12 -12" stroke="#5b4a3a" stroke-width="2" fill="none"/></svg>`
-  },
-  matahari: {
-    nama: "Matahari",
-    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#ffb300" stroke-width="5" stroke-linecap="round"><path d="M50 20 v-12"/><path d="M50 96 v-12"/><path d="M18 56 h-12"/><path d="M94 56 h-12"/><path d="M26 30 l-9 -9"/><path d="M74 30 l9 -9"/><path d="M26 82 l-9 9"/><path d="M74 82 l9 9"/></g><circle cx="50" cy="56" r="21" fill="#ffcf3f"/></svg>`
-  },
-  kucing: {
-    nama: "Kucing",
-    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 34 l-3 -19 20 9 z" fill="#ffab5e"/><path d="M72 34 l3 -19 -20 9 z" fill="#ffab5e"/><circle cx="50" cy="54" r="27" fill="#ffab5e"/><circle cx="40" cy="50" r="4.2" fill="#2b3550"/><circle cx="60" cy="50" r="4.2" fill="#2b3550"/><path d="M50 58 l-4 5 h8 z" fill="#ff7fa8"/><path d="M44 68 q6 5 12 0" stroke="#b06a2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24 56 h-10 M76 56 h10" stroke="#b06a2a" stroke-width="2.5" stroke-linecap="round"/></svg>`
-  },
-  gajah: {
-    nama: "Gajah",
-    svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="26" cy="44" r="15" fill="#9aa8bd"/><circle cx="74" cy="44" r="15" fill="#9aa8bd"/><circle cx="50" cy="48" r="26" fill="#a9b6c9"/><path d="M50 58 q7 12 3 22 q-3 8 -11 5 q-7 -3 -4 -10" fill="#a9b6c9" stroke="#8f9db3" stroke-width="2"/><circle cx="40" cy="44" r="3.8" fill="#26323f"/><circle cx="60" cy="44" r="3.8" fill="#26323f"/></svg>`
-  }
+  apel: { nama: "Apel", foto: "gambar/apel.jpg" },
+  pisang: { nama: "Pisang", foto: "gambar/pisang.jpg" },
+  katak: { nama: "Katak", foto: "gambar/katak.jpg" },
+  balon: { nama: "Balon", foto: "gambar/balon.jpg" },
+  anggur: { nama: "Anggur", foto: "gambar/anggur.jpg" },
+  wortel: { nama: "Wortel", foto: "gambar/wortel.jpg" },
+  bola: { nama: "Bola", foto: "gambar/bola.jpg" },
+  bunga: { nama: "Bunga", foto: "gambar/bunga.jpg" },
+  kue: { nama: "Kue", foto: "gambar/kue.jpg" },
+  mobil: { nama: "Mobil", foto: "gambar/mobil.jpg" },
+  bintang: { nama: "Bintang", foto: "gambar/bintang.jpg" },
+  ikan: { nama: "Ikan", foto: "gambar/ikan.jpg" },
+  rumah: { nama: "Rumah", foto: "gambar/rumah.jpg" },
+  semangka: { nama: "Semangka", foto: "gambar/semangka.jpg" },
+  kupu: { nama: "Kupu-kupu", foto: "gambar/kupu.jpg" },
+  matahari: { nama: "Matahari", foto: "gambar/matahari.jpg" },
+  kucing: { nama: "Kucing", foto: "gambar/kucing.jpg" },
+  gajah: { nama: "Gajah", foto: "gambar/gajah.jpg" }
 };
 
 function gambar(id, kelas = "sedang") {
   const g = GAMBAR[id];
   if (!g) return "";
-  return `<span class="gambar ${kelas}" role="img" aria-label="${g.nama}">${g.svg}</span>`;
+  return `<span class="gambar ${kelas}" role="img" aria-label="${g.nama}"><img src="${g.foto}" alt="" draggable="false"></span>`;
 }
 
 /* ---------- Ingat Kartu ---------- */
